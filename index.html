@@ -1193,6 +1193,31 @@ html[data-theme="dark"] .qo.no,html[data-theme="dark"] .uq .qo.no{color:var(--no
 </style>
 <script id="e2027-theme-boot">(function(){try{var t=localStorage.getItem('e2027-theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <script id="e2027-fs-boot">(function(){try{var n=parseInt(localStorage.getItem('e2027-fs')||'0',10);if(n>0&&n<3)document.documentElement.setAttribute('data-fs',String(n));}catch(e){}})();</script>
+<script id="e2027-seen-boot">(function(){try{if(localStorage.getItem('e2027-seen')==='1')document.documentElement.setAttribute('data-e2027-seen','1');}catch(e){}})();</script>
+<style id="e2027-nav-v113">
+/* ── شاشة الترحيب مرة واحدة فقط ── */
+html[data-e2027-seen] #welcomeScreen{display:none}
+
+/* ── بطاقة المتابعة في الرئيسية ── */
+#resumeCard{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 20px;padding:16px 20px;border-radius:18px;background:linear-gradient(120deg,#0c3d46,#0f6f6c);color:#eafffb;box-shadow:0 18px 36px -22px rgba(8,33,40,.85)}
+#resumeCard[hidden]{display:none}
+#resumeCard small{display:block;color:#9fd8d0;font-size:12px;letter-spacing:.4px;margin-bottom:2px}
+#resumeCard b{font-size:16px}
+#resumeCard .btn-p{flex:none}
+
+/* ── شريط التنقّل السفلي (الهاتف) ── */
+.tabbar{position:fixed;inset-inline:0;bottom:0;z-index:98;display:none;gap:2px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(10,35,46,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.09)}
+.tbb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#8fb3bd;font:inherit;font-size:11px;font-weight:700;padding:6px 2px;border-radius:12px;cursor:pointer;min-height:44px;transition:color .2s,background .2s,transform .15s}
+.tbb span{font-size:19px;line-height:1}
+.tbb.on{color:#7ee8d8;background:rgba(47,208,189,.14)}
+.tbb:active{transform:scale(.95)}
+@media (max-width:620px){
+  .tabbar{display:flex}
+  main{padding-bottom:122px}
+  footer{padding-bottom:112px}
+  .bar .home-tab{display:none}
+}
+</style>
 </head>
 <body>
 <div id="welcomeScreen" class="welcome-screen" role="dialog" aria-label="واجهة البداية">
@@ -1228,6 +1253,7 @@ html[data-theme="dark"] .qo.no,html[data-theme="dark"] .uq .qo.no{color:var(--no
     </div>
   </div>
   <div id="homeView">
+    <div id="resumeCard" hidden></div>
     <div class="home-heading"><div><small>محتويات التطبيق</small><div class="sl fu d1">اختر القسم</div></div><div class="hh-side"><span class="version-pill">النسخة التفاعلية · 2027</span><button class="fs-btn" type="button" onclick="cycleFontScale()" aria-label="تغيير حجم الخط" title="حجم الخط">Aa</button></div></div>
     <div class="ss fu d2">الوحدات والدروس والتمارين والشروحات في واجهة واحدة</div>
     <div class="hgrid">
@@ -1246,6 +1272,13 @@ html[data-theme="dark"] .qo.no,html[data-theme="dark"] .uq .qo.no{color:var(--no
     <div id="pb"></div>
   </div>
 </main>
+<nav class="tabbar" id="tabbar" aria-label="التنقّل السريع">
+  <button class="tbb on" type="button" data-key="home" onclick="tabGo('home')"><span aria-hidden="true">⌂</span>الرئيسية</button>
+  <button class="tbb" type="button" data-key="units" onclick="tabGo('units')"><span aria-hidden="true">📚</span>الوحدات</button>
+  <button class="tbb" type="button" data-key="exercises" onclick="tabGo('exercises')"><span aria-hidden="true">✏️</span>التمارين</button>
+  <button class="tbb" type="button" data-key="literature" onclick="tabGo('literature')"><span aria-hidden="true">🎭</span>الأدب</button>
+  <button class="tbb" type="button" data-key="tests" onclick="tabGo('tests')"><span aria-hidden="true">📝</span>الاختبار</button>
+</nav>
 <footer>
   <b>E6</b><span>ENGLISH · SIXTH GRADE · 2026–2027</span>
   <small>الأستاذ علي معز الشلاه · مكتب الوسام · الحلة، بابل</small>
@@ -1254,6 +1287,7 @@ html[data-theme="dark"] .qo.no,html[data-theme="dark"] .uq .qo.no{color:var(--no
 function startApp(){
  const w=document.getElementById('welcomeScreen');
  if(!w)return;
+ try{localStorage.setItem('e2027-seen','1');}catch(e){}
  w.classList.add('is-leaving');
  window.setTimeout(()=>{w.style.display='none';document.body.classList.add('app-started');},680);
 }
@@ -2921,12 +2955,15 @@ function goHome(){
       const el=document.getElementById(id);el.hidden=false;
       el.classList.remove('fu');void el.offsetWidth;el.classList.add('fu');
     });
+    setTabbar('home');renderResume();
     window.scrollTo({top:0,behavior:'smooth'});
   });
 }
 const TITLES={units:"الوحدات",grammar:"القواعد",exercises:"التمارين",vocabulary:"المفردات",literature:"الأدب",tests:"الاختبار",stats:"إحصائي",search:"البحث"};
 
 function showSection(key){
+  try{localStorage.setItem('e2027-last',key);}catch(e){}
+  setTabbar(key);
   const panel=document.getElementById('contentPanel');
   const homeV=document.getElementById('homeView');
   const heroS=document.getElementById('heroSection');
@@ -3318,6 +3355,7 @@ function nextUnitQuiz(){if(!uqState)return;uqState.i++;uqState.answered=false;dr
 // ── UNIT VIEW ──
 function showUnit(n,btn){
   curUnit=n;curSub='lessons';
+  try{localStorage.setItem('e2027-last-unit',String(n));}catch(e){}
   document.querySelectorAll('.utab').forEach(x=>x.classList.remove('on'));
   if(btn)btn.classList.add('on');
   _renderUnit();
@@ -3644,6 +3682,24 @@ function applyEnglishDirection(root=document){
 document.addEventListener('DOMContentLoaded',()=>applyEnglishDirection());
 const englishObserver=new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)applyEnglishDirection(n);})));
 englishObserver.observe(document.body,{childList:true,subtree:true});
+
+// ── شريط التنقّل السفلي + بطاقة المتابعة ──
+function tabGo(key){if(key==='home')goHome();else showSection(key);}
+function setTabbar(key){
+  const bar=document.getElementById('tabbar');if(!bar)return;
+  bar.querySelectorAll('.tbb').forEach(b=>b.classList.toggle('on',b.dataset.key===key));
+}
+function renderResume(){
+  const box=document.getElementById('resumeCard');if(!box)return;
+  let k='',un=0;
+  try{k=localStorage.getItem('e2027-last')||'';un=parseInt(localStorage.getItem('e2027-last-unit')||'0',10)||0;}catch(e){}
+  if(!k||k==='search'||k==='stats'||!TITLES[k]){box.hidden=true;return;}
+  const u=(k==='units'&&un)?UNITS_ALL.find(x=>x.n===un):null;
+  box.hidden=false;
+  box.innerHTML=`<div class="rc-main"><small>↩ أكمل من حيث توقفت</small><b>${esc(TITLES[k])}${u?` · Unit ${u.n} · ${esc(u.ar)}`:''}</b></div><button class="btn-p" type="button" onclick="showSection('${k}')">متابعة <span>←</span></button>`;
+  box.classList.remove('fu');void box.offsetWidth;box.classList.add('fu');
+}
+renderResume();
 </script>
 
 <script id="grammar-reference-data-v111">
