@@ -1193,6 +1193,75 @@ html[data-theme="dark"] .qo.no,html[data-theme="dark"] .uq .qo.no{color:var(--no
 </style>
 <script id="e2027-theme-boot">(function(){try{var t=localStorage.getItem('e2027-theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <script id="e2027-fs-boot">(function(){try{var n=parseInt(localStorage.getItem('e2027-fs')||'0',10);if(n>0&&n<3)document.documentElement.setAttribute('data-fs',String(n));}catch(e){}})();</script>
+<style id="e2027-nav-v113">
+/* ── بطاقة المتابعة في الرئيسية ── */
+#resumeCard{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 20px;padding:16px 20px;border-radius:18px;background:linear-gradient(120deg,#0c3d46,#0f6f6c);color:#eafffb;box-shadow:0 18px 36px -22px rgba(8,33,40,.85)}
+#resumeCard[hidden]{display:none}
+#resumeCard small{display:block;color:#9fd8d0;font-size:12px;letter-spacing:.4px;margin-bottom:2px}
+#resumeCard b{font-size:16px}
+#resumeCard .btn-p{flex:none}
+
+/* ── شريط التنقّل السفلي (الهاتف) ── */
+.tabbar{position:fixed;inset-inline:0;bottom:0;z-index:98;display:none;gap:2px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(10,35,46,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.09)}
+.tbb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#8fb3bd;font:inherit;font-size:11px;font-weight:700;padding:6px 2px;border-radius:12px;cursor:pointer;min-height:44px;transition:color .2s,background .2s,transform .15s}
+.tbb span{font-size:19px;line-height:1}
+.tbb.on{color:#7ee8d8;background:rgba(47,208,189,.14)}
+.tbb:active{transform:scale(.95)}
+@media (max-width:620px){
+  .tabbar{display:flex}
+  main{padding-bottom:122px}
+  footer{padding-bottom:112px}
+  .bar .home-tab{display:none}
+}
+
+/* ── خطة المراجعة الأسبوعية + التقديرات ── */
+.d9{animation-delay:.45s}
+.plan-week{padding:14px 18px;border-radius:16px;background:linear-gradient(120deg,#0c3d46,#0f6f6c);color:#eafffb;font-size:16px;box-shadow:0 18px 36px -22px rgba(8,33,40,.85);margin-bottom:14px}
+.plan-week b{font-size:17px}
+.plan-row{display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid var(--bd);border-radius:14px;background:var(--wh);margin-bottom:9px;flex-wrap:wrap}
+.plan-row.today{border-color:var(--tl);background:var(--tllt);box-shadow:0 6px 18px #1b8c871f}
+.plan-day{flex:none;min-width:66px;text-align:center;font-weight:800;font-size:13px;color:var(--mu);background:var(--paper);border-radius:9px;padding:7px 9px}
+.plan-row.today .plan-day{color:var(--tl);background:var(--wh)}
+.plan-ico{font-size:21px;line-height:1}
+.plan-main{flex:1;min-width:150px}
+.plan-main b{display:block;font-size:15px}
+.plan-main small{color:var(--mu);font-size:13px}
+.plan-btn{flex:none;border:0;border-radius:10px;padding:9px 14px;font:700 13px 'Tajawal';cursor:pointer;background:var(--nv);color:#fff;min-height:40px}
+.plan-btn:hover{filter:brightness(1.15)}
+.plan-note{display:block;color:var(--mu);font-size:13px;margin-top:10px}
+.qgrade{display:inline-block;padding:8px 14px;border-radius:11px;font-weight:800;font-size:15px}
+.qgrade small{font-weight:700;color:inherit;opacity:.75}
+.qgrade.g-exc{background:#e3f6ec;color:#1e7a4a}
+.qgrade.g-vgood{background:#e6f5f3;color:#1a8a7e}
+.qgrade.g-good{background:#eaf2fa;color:#245d8c}
+.qgrade.g-acc{background:#fff3dd;color:#9a6b12}
+.qgrade.g-fail{background:#fdeae7;color:#b13a2c}
+html[data-theme="dark"] .plan-row{background:rgba(255,255,255,.04)}
+html[data-theme="dark"] .plan-day{background:rgba(255,255,255,.06)}
+html[data-theme="dark"] .plan-row.today{background:rgba(47,208,189,.12)}
+
+/* ── ملف إنجاز الوحدة + الاستحصاء ── */
+.uprofile{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 16px}
+.up-chip{flex:1;min-width:110px;background:var(--paper);border:1px solid var(--bd);border-radius:12px;padding:9px 12px}
+.up-chip small{display:block;color:var(--mu);font-size:11.5px;margin-bottom:2px}
+.up-chip b{font-size:14.5px}
+html[data-theme="dark"] .up-chip{background:rgba(255,255,255,.05)}
+.gpapanel{background:linear-gradient(120deg,#0c3d46,#0f6f6c);color:#eafffb;border-radius:18px;padding:18px 20px;margin-bottom:18px;box-shadow:0 18px 36px -22px rgba(8,33,40,.85)}
+.gpa-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gpa-head b{font-size:16px}
+.gpa-trend{font-weight:800;font-size:13px;padding:4px 10px;border-radius:9px;background:rgba(255,255,255,.14)}
+.gpa-trend.up{color:#b8f5dd}
+.gpa-trend.down{color:#ffd2c9}
+.gpa-main{display:flex;align-items:center;gap:16px;margin:10px 0 4px}
+.gpa-num{font:800 46px 'Poppins';line-height:1}
+.gpa-side{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.gpa-side b{font-size:15px}
+.gpa-sub{display:block;color:#9fd8d0;font-size:12.5px}
+.gpa-parts{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.gpa-part{background:rgba(255,255,255,.1);border-radius:8px;padding:4px 9px;font-size:12px;font-weight:700}
+.gpapanel .qgrade{font-size:13px;padding:5px 10px}
+.gpapanel-empty{color:#d9f3ef;font-size:14px;margin:6px 0 0}
+</style>
 </head>
 <body>
 <div id="welcomeScreen" class="welcome-screen" role="dialog" aria-label="واجهة البداية">
@@ -1228,6 +1297,7 @@ html[data-theme="dark"] .qo.no,html[data-theme="dark"] .uq .qo.no{color:var(--no
     </div>
   </div>
   <div id="homeView">
+    <div id="resumeCard" hidden></div>
     <div class="home-heading"><div><small>محتويات التطبيق</small><div class="sl fu d1">اختر القسم</div></div><div class="hh-side"><span class="version-pill">النسخة التفاعلية · 2027</span><button class="fs-btn" type="button" onclick="cycleFontScale()" aria-label="تغيير حجم الخط" title="حجم الخط">Aa</button></div></div>
     <div class="ss fu d2">الوحدات والدروس والتمارين والشروحات في واجهة واحدة</div>
     <div class="hgrid">
@@ -1239,6 +1309,7 @@ html[data-theme="dark"] .qo.no,html[data-theme="dark"] .uq .qo.no{color:var(--no
       <button class="card fu d6" onclick="showSection('tests')"><div class="c-ico">📝</div><b>الاختبار</b><small>اختبار تدريبي تفاعلي</small><span class="c-new">جديد</span><span class="c-arr">←</span></button>
       <button class="card fu d7" onclick="showSection('stats')"><div class="c-ico">📊</div><b>إحصائي</b><small>تقدمك وحول التطبيق</small><span class="c-arr">←</span></button>
       <button class="card fu d8" onclick="showSection('search')"><div class="c-ico">🔍</div><b>البحث</b><small>ابحث في كل المحتوى</small><span class="c-arr">←</span></button>
+      <button class="card fu d9" onclick="showSection('plan')"><div class="c-ico">🗓️</div><b>خطة المراجعة</b><small>خطة أسبوعية جاهزة تتحدّث تلقائياً كل أسبوع</small><span class="c-new">جديد</span><span class="c-arr">←</span></button>
     </div>
   </div>
   <div class="panel fu" id="contentPanel" hidden>
@@ -1246,6 +1317,13 @@ html[data-theme="dark"] .qo.no,html[data-theme="dark"] .uq .qo.no{color:var(--no
     <div id="pb"></div>
   </div>
 </main>
+<nav class="tabbar" id="tabbar" aria-label="التنقّل السريع">
+  <button class="tbb on" type="button" data-key="home" onclick="tabGo('home')"><span aria-hidden="true">⌂</span>الرئيسية</button>
+  <button class="tbb" type="button" data-key="units" onclick="tabGo('units')"><span aria-hidden="true">📚</span>الوحدات</button>
+  <button class="tbb" type="button" data-key="exercises" onclick="tabGo('exercises')"><span aria-hidden="true">✏️</span>التمارين</button>
+  <button class="tbb" type="button" data-key="literature" onclick="tabGo('literature')"><span aria-hidden="true">🎭</span>الأدب</button>
+  <button class="tbb" type="button" data-key="tests" onclick="tabGo('tests')"><span aria-hidden="true">📝</span>الاختبار</button>
+</nav>
 <footer>
   <b>E6</b><span>ENGLISH · SIXTH GRADE · 2026–2027</span>
   <small>الأستاذ علي معز الشلاه · مكتب الوسام · الحلة، بابل</small>
@@ -2921,12 +2999,15 @@ function goHome(){
       const el=document.getElementById(id);el.hidden=false;
       el.classList.remove('fu');void el.offsetWidth;el.classList.add('fu');
     });
+    setTabbar('home');renderResume();
     window.scrollTo({top:0,behavior:'smooth'});
   });
 }
-const TITLES={units:"الوحدات",grammar:"القواعد",exercises:"التمارين",vocabulary:"المفردات",literature:"الأدب",tests:"الاختبار",stats:"إحصائي",search:"البحث"};
+const TITLES={units:"الوحدات",grammar:"القواعد",exercises:"التمارين",vocabulary:"المفردات",literature:"الأدب",tests:"الاختبار",plan:"خطة المراجعة",stats:"إحصائي",search:"البحث"};
 
 function showSection(key){
+  try{localStorage.setItem('e2027-last',key);}catch(e){}
+  setTabbar(key);
   const panel=document.getElementById('contentPanel');
   const homeV=document.getElementById('homeView');
   const heroS=document.getElementById('heroSection');
@@ -3192,6 +3273,7 @@ function _build(key){
   if(key==='literature'){
     let h=`<h2 class="pt fu">الأدب</h2>
     <p class="ps fu d1">دليل الأدب الكامل من الملازم الرسمية.</p>
+    <small class="plan-note fu d1">💡 قرّب بإصبعين فوق أي قطعة أو جدول لتكبيره، وقرّب للتصغير للعودة إلى الحجم الطبيعي.</small>
     <div class="lit-work-picker fu d2">
       <button class="lit-work-card on" onclick="sLW('pp',this)"><span class="lit-work-icon">📖</span><span><b dir="ltr">Pride and Prejudice</b><small>الرواية · Jane Austen</small></span><em>1813</em></button>
       <button class="lit-work-card" onclick="sLW('ay',this)"><span class="lit-work-icon">🎭</span><span><b dir="ltr">As You Like It</b><small>المسرحية · William Shakespeare</small></span><em>1599</em></button>
@@ -3199,9 +3281,28 @@ function _build(key){
     <div id="litR"></div>`;
     pb.innerHTML=h;litView='chars';litWork='pp';rLit();return;
   }
-  if(key==='tests'){ pb.innerHTML=`<h2 class="pt fu">التدريب التفاعلي</h2><p class="ps fu d1">تدرب على أسئلة كتاب النشاط والأدب دون عرض الحلول مسبقاً.</p><button class="btn-p" onclick="showSection('exercises')">تمارين كتاب النشاط ←</button><button class="btn-p" onclick="showSection('literature')">تمارين الأدب ←</button>`; return; }
+  if(key==='tests'){
+    let h=`<h2 class="pt fu">التدريب التفاعلي</h2>
+    <p class="ps fu d1">جرّب نفسك باختبار عشوائي شامل، أو اختبار كل وحدة على حدة من صفحة الوحدات، أو اتبع خطة المراجعة الأسبوعية.</p>
+    <div class="uq fu d2"><div class="uq-head"><div><b>🎲 اختبار عشوائي شامل</b><small>12 سؤالاً تختلف في كل محاولة — مفردات من كل الوحدات + أسئلة قواعد سريعة من ملزمة 2027.</small></div>
+    <span class="uq-best" id="uqbest-all">أفضل نتيجة: ${uqBest('all')}%</span></div>
+    <div class="uq-body" id="uqbody-all"><button class="btn-p" type="button" onclick="startRandomQuiz()">🎲 ابدأ الاختبار العشوائي</button></div></div>
+    <div class="tools fu d3" style="flex-wrap:wrap;gap:10px">
+      <button class="btn-p" type="button" onclick="showSection('plan')">🗓️ خطة المراجعة الأسبوعية ←</button>
+      <button class="btn-p" type="button" onclick="showSection('exercises')">تمارين كتاب النشاط ←</button>
+      <button class="btn-p" type="button" onclick="showSection('literature')">تمارين الأدب ←</button>
+    </div>`;
+    pb.innerHTML=h;return;
+  }
+  if(key==='plan'){
+    pb.innerHTML=`<h2 class="pt fu">خطة المراجعة الأسبوعية</h2>
+    <p class="ps fu d1">خطة جاهزة موزّعة على أيام الأسبوع، تتحدّث تلقائياً كل أسبوع — يعتمد عليها دون إنترنت.</p>
+    <div id="planWrap"></div>`;
+    renderPlan();return;
+  }
   if(key==='stats'){
     pb.innerHTML=`<h2 class="pt fu">إحصائي</h2>
+    ${gpaHtml()}
     <div class="statprog fu"><div class="statprog-row"><b>📈 تقدّمك في التمارين</b><span data-totalprog></span></div><div class="statprog-bar"><i data-totalfill></i></div><div class="statprog-foot"><small>يُحفظ التقدّم على جهازك تلقائياً.</small><button type="button" onclick="resetAllProgress()">تصفير كل التقدّم</button></div></div>
     <div class="sg">
       ${[["26","موضوعاً قواعدياً"],["8","وحدات كاملة"],["244","تمرين أدب تفاعلي"],["15","إنشاءً"],["70+","مفردة"],["110","درجة"]].map(([n,l],i)=>`
@@ -3289,13 +3390,15 @@ function drawUnitQuiz(){
   const st=uqState;if(!st)return;
   const box=document.getElementById('uqbody-'+st.n);if(!box)return;
   if(st.i>=st.items.length){
-    const pct=Math.round(st.score/st.items.length*100),prev=uqBest(st.n),best=Math.max(pct,prev);
+    const pct=Math.round(st.score/st.items.length*100),prev=uqBest(st.n),best=Math.max(pct,prev),g=iqGrade(pct);
     try{localStorage.setItem('e2027-best-'+st.n,String(best));}catch(e){}
     const bs=document.getElementById('uqbest-'+st.n);if(bs)bs.textContent='أفضل نتيجة: '+best+'%';
+    try{const hist=JSON.parse(localStorage.getItem('e2027-qhist')||'[]');hist.push({n:String(st.n),d:Date.now(),p:pct});while(hist.length>200)hist.shift();localStorage.setItem('e2027-qhist',JSON.stringify(hist));}catch(e){}
     box.innerHTML=`<div class="qres"><span class="sc">${st.score}/${st.items.length}</span>
       <p>نسبة الإجابة الصحيحة: <b>${pct}%</b>${pct>prev?' · أفضل نتيجة لك!':''}</p>
+      <p class="qgrade ${g.cls}">الدرجة التقديرية: <b>${pct} / 100</b> · ${g.label} <small>(النجاح 50)</small></p>
       <p style="font-size:17px">${pct>=90?'ممتاز! 🏆':pct>=70?'جيد جداً 🎉':pct>=50?'جيد — راجع المفردات 📖':'تحتاج مراجعة سريعة للمفردات 💪'}</p>
-      <button class="btn-p" type="button" onclick="startUnitQuiz(${st.n})">🎲 اختبار جديد</button></div>`;
+      <button class="btn-p" type="button" onclick="restartQuiz('${st.n}')">🎲 اختبار جديد</button></div>`;
     return;
   }
   const it=st.items[st.i];
@@ -3315,9 +3418,143 @@ function answerUnitQuiz(btn){
 }
 function nextUnitQuiz(){if(!uqState)return;uqState.i++;uqState.answered=false;drawUnitQuiz();}
 
+// ── الاختبار العشوائي الشامل (مفردات كل الوحدات + قواعد الملزمة) ──
+function kxClean(v){const t=String(v||'').replace(/\s+/g,' ').replace(/=+.*$/,'').trim();return t;}
+function randomQuizPool(){
+  const all=[];
+  UNITS_ALL.forEach(x=>(x.vocab||[]).forEach(s=>(s.words||[]).forEach(w=>{if(w.w&&w.m)all.push(w);})));
+  const sh=all.slice().sort(()=>Math.random()-.5),usedM=new Set(),pool=[];
+  sh.forEach(w=>{
+    if(pool.filter(p=>p.k==='v').length>=6)return;
+    const m=String(w.m).trim();if(!m||usedM.has(m))return;usedM.add(m);
+    const used=new Set([m]),wrongs=[];
+    for(const c of sh){if(wrongs.length>=3)break;if(c.w===w.w)continue;const cm=String(c.m).trim();if(!cm||used.has(cm))continue;used.add(cm);wrongs.push(cm);}
+    if(wrongs.length<3)return;
+    pool.push({k:'v',q:w.w,correct:m,opts:[...wrongs,m].sort(()=>Math.random()-.5)});
+  });
+  const kx=[];
+  ((window.GRAMMAR_REFERENCE_111&&window.GRAMMAR_REFERENCE_111.topics)||[]).forEach(t=>(t.exercises||[]).forEach(e=>{if(e&&e.kind==='exercise'&&e.frontEn&&e.backEn)kx.push({topic:t.id,front:e.frontEn,back:kxClean(e.backEn)});}));
+  const ksh=kx.slice().sort(()=>Math.random()-.5),kt=new Set();
+  ksh.forEach(e=>{
+    if(pool.filter(p=>p.k==='g').length>=6)return;
+    const bt=kxClean(e.back);if(!bt||bt.length>90||/[=]{2,}/.test(bt)||kt.has(bt))return;kt.add(bt);
+    const used=new Set([bt]),wrongs=[];
+    for(const c of ksh){if(wrongs.length>=3)break;if(c.topic!==e.topic)continue;const cb=kxClean(c.back);if(!cb||cb.length>90||used.has(cb))continue;used.add(cb);wrongs.push(cb);}
+    if(wrongs.length<3)return;
+    pool.push({k:'g',q:e.front,correct:bt,opts:[...wrongs,bt].sort(()=>Math.random()-.5)});
+  });
+  return pool.sort(()=>Math.random()-.5);
+}
+function startRandomQuiz(){const items=randomQuizPool();if(!items.length)return;uqState={n:'all',items:items,i:0,score:0,answered:false};drawUnitQuiz();}
+function restartQuiz(n){n=String(n);if(n==='all')startRandomQuiz();else startUnitQuiz(Number(n));}
+
+// ── ملف إنجاز الوحدة ──
+function uVisit(n){try{const v=parseInt(localStorage.getItem('e2027-visit-'+n)||'0',10);return v>0?v:0;}catch(e){return 0;}}
+function uVisitLabel(n){
+  const v=uVisit(n);if(!v)return 'أول زيارة اليوم';
+  const d=new Date(v),now=new Date(),diff=Math.floor((now-d)/864e5);
+  return d.toDateString()===now.toDateString()?'اليوم':diff===1?'أمس':'قبل '+diff+' يوم';
+}
+function unitProfileHtml(n){
+  const best=uqBest(n),p=unitDone(n),g=iqGrade(best);
+  return `<div class="uprofile">
+    <div class="up-chip"><small>أفضل نتيجة</small><b>${best}%</b></div>
+    <div class="up-chip"><small>التقدير</small><b>${esc(g.label)}</b></div>
+    <div class="up-chip"><small>التمارين المنجزة</small><b>${p.done} / ${p.total}</b></div>
+    <div class="up-chip"><small>آخر زيارة</small><b>${esc(uVisitLabel(n))}</b></div>
+  </div>`;
+}
+
+// ── الاستحصاء (معدل الاختبارات) ──
+function gpaData(){
+  const vals=[],parts=[];
+  UNITS_ALL.forEach(u=>{const b=uqBest(u.n);if(b>0){vals.push(b);parts.push({l:'Unit '+u.n,v:b});}});
+  const rb=uqBest('all');if(rb>0){vals.push(rb);parts.push({l:'عشوائي',v:rb});}
+  const avg=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):0;
+  return {avg:avg,count:vals.length,parts:parts};
+}
+function gpaTrend(){
+  let hist=[];try{hist=JSON.parse(localStorage.getItem('e2027-qhist')||'[]');}catch(e){}
+  if(hist.length<2)return null;
+  const last=hist[hist.length-1].p,prev=hist[hist.length-2].p;
+  return {last:last,delta:last-prev};
+}
+function gpaHtml(){
+  const g=gpaData(),t=gpaTrend();
+  if(!g.count)return `<div class="gpapanel fu d1"><b>🎓 استحصاءك الحالي</b><p class="gpapanel-empty">أكمل أول اختبار ليُحسب معدلك تلقائياً — اختبارات الوحدات والاختبار العشوائي تدخل في الحساب.</p></div>`;
+  const gr=iqGrade(g.avg);
+  const trend=t?`<span class="gpa-trend ${t.delta>=0?'up':'down'}">${t.delta>=0?'▲':'▼'} ${Math.abs(t.delta)}% مقارنة بآخر محاولة</span>`:'';
+  return `<div class="gpapanel fu d1"><div class="gpa-head"><b>🎓 استحصاءك الحالي</b>${trend}</div>
+  <div class="gpa-main"><span class="gpa-num">${g.avg}</span><div class="gpa-side"><b>${g.avg} / 100</b><span class="qgrade ${gr.cls}">${gr.label}</span></div></div>
+  <small class="gpa-sub">معدل ${g.count} اختبار مُنجز — يُحدَّث تلقائياً بعد كل اختبار.</small>
+  <div class="gpa-parts">${g.parts.map(p=>`<span class="gpa-part">${esc(p.l)} · ${p.v}%</span>`).join('')}</div></div>`;
+}
+
+// ── التكبير بالإصبعين (Pinch to zoom) للقطع والجداول ──
+let pzState=null;
+function pzDist(e){const a=e.touches[0],b=e.touches[1];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);}
+document.addEventListener('touchstart',function(e){
+  if(e.touches.length!==2)return;
+  const el=e.target&&e.target.closest?e.target.closest('.ltbl,.lcard,.ix-lit-wrap'):null;
+  if(!el)return;
+  pzState={el:el,scale:parseFloat(el.dataset.pz||'1'),d:pzDist(e)};
+},{passive:true});
+document.addEventListener('touchmove',function(e){
+  if(!pzState||e.touches.length!==2)return;
+  const s=Math.min(2.5,Math.max(1,pzState.scale*pzDist(e)/pzState.d));
+  pzState.el.style.zoom=s.toFixed(3);
+  pzState.el.dataset.pz=String(s);
+  e.preventDefault();
+},{passive:false});
+document.addEventListener('touchend',function(e){if(pzState&&e.touches.length<2)pzState=null;},{passive:true});
+
+// ── التقدير بالصيغة العراقية (النجاح 50 من 100) ──
+function iqGrade(pct){
+  if(pct>=90)return{label:'ممتاز',cls:'g-exc'};
+  if(pct>=80)return{label:'جيد جداً',cls:'g-vgood'};
+  if(pct>=70)return{label:'جيد',cls:'g-good'};
+  if(pct>=60)return{label:'مقبول',cls:'g-acc'};
+  if(pct>=50)return{label:'مقبول — على الحد',cls:'g-acc'};
+  return{label:'راسب — يحتاج مراجعة',cls:'g-fail'};
+}
+
+// ── خطة المراجعة الأسبوعية ──
+const PLAN_DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const LIT_WORKS=['Pride and Prejudice','As You Like It'];
+function openUnitFromPlan(n){
+  showSection('units');
+  setTimeout(()=>{
+    const t=[...document.querySelectorAll('.utab')].find(b=>{const b1=b.querySelector('b');return b1&&b1.textContent.trim()==='Unit '+n;});
+    if(t)showUnit(n,t);
+  },520);
+}
+function renderPlan(){
+  const wrap=document.getElementById('planWrap');if(!wrap)return;
+  const now=new Date(),wk=Math.floor((now-new Date(now.getFullYear(),0,1))/6048e5),today=now.getDay();
+  const u1=UNITS_ALL[(wk*2)%UNITS_ALL.length],u2=UNITS_ALL[(wk*2+1)%UNITS_ALL.length],lit=LIT_WORKS[wk%2];
+  const rows=[
+    {d:0,ico:'📖',t:`Unit ${u1.n} — ${u1.ar}`,s:'الدروس والقواعد',act:`openUnitFromPlan(${u1.n})`,btn:'افتح الوحدة'},
+    {d:1,ico:'✏️',t:`Unit ${u1.n}`,s:'حل تمارين كتاب النشاط',act:"showSection('exercises')",btn:'التمارين'},
+    {d:2,ico:'🔤',t:`Unit ${u1.n}`,s:'احفظ 10 مفردات جديدة',act:"showSection('vocabulary')",btn:'المفردات'},
+    {d:3,ico:'🎯',t:`Unit ${u1.n}`,s:'اختبار الوحدة العشوائي',act:`openUnitFromPlan(${u1.n})`,btn:'الاختبار'},
+    {d:4,ico:'📖',t:`Unit ${u2.n} — ${u2.ar}`,s:'الدروس والقواعد',act:`openUnitFromPlan(${u2.n})`,btn:'افتح الوحدة'},
+    {d:5,ico:'🎭',t:lit,s:'مراجعة الأدب',act:"showSection('literature')",btn:'الأدب'},
+    {d:6,ico:'🎲',t:'مراجعة شاملة',s:'اختبار عشوائي شامل',act:"showSection('tests')",btn:'الاختبار'}
+  ];
+  wrap.innerHTML=`<div class="plan-week fu d2">🗓️ الأسبوع ${wk%52+1} · <b>${esc(u1.ar)} + ${esc(u2.ar)}</b></div>`+
+    rows.map((r,i)=>`<div class="plan-row${r.d===today?' today':' fu'}" style="animation-delay:${i*.04}s">
+      <span class="plan-day">${PLAN_DAYS[r.d]}</span>
+      <span class="plan-ico" aria-hidden="true">${r.ico}</span>
+      <div class="plan-main"><b>${esc(r.t)}</b><small>${esc(r.s)}</small></div>
+      <button class="plan-btn" type="button" onclick="${r.act}">${esc(r.btn)} ←</button>
+    </div>`).join('')+'<small class="plan-note">💡 الخطة تتحدّث تلقائياً كل أسبوع، وصف اليوم الحالي مميّز باللون.</small>';
+}
+
 // ── UNIT VIEW ──
 function showUnit(n,btn){
   curUnit=n;curSub='lessons';
+  try{localStorage.setItem('e2027-last-unit',String(n));}catch(e){}
+  try{localStorage.setItem('e2027-visit-'+n,String(Date.now()));}catch(e){}
   document.querySelectorAll('.utab').forEach(x=>x.classList.remove('on'));
   if(btn)btn.classList.add('on');
   _renderUnit();
@@ -3355,7 +3592,8 @@ function _renderUnit(){
       <button class="stab${curSub==='vocab'?' on':''}" onclick="showUnitSub('vocab',this)">🔤 المفردات <span class="cbadge">${nvoc}</span></button>
       <button class="stab${curSub==='writing'?' on':''}" onclick="showUnitSub('writing',this)">✍️ الإنشاء <span class="cbadge">${nwr}</span></button>
       <button class="stab${curSub==='quiz'?' on':''}" onclick="showUnitSub('quiz',this)">🎯 اختبار <span class="cbadge">10</span></button>
-    </div>`;
+    </div>
+    ${unitProfileHtml(u.n)}`;
 
   if(curSub==='lessons'){
     h+=`<table class="ltbl">
@@ -3644,6 +3882,24 @@ function applyEnglishDirection(root=document){
 document.addEventListener('DOMContentLoaded',()=>applyEnglishDirection());
 const englishObserver=new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)applyEnglishDirection(n);})));
 englishObserver.observe(document.body,{childList:true,subtree:true});
+
+// ── شريط التنقّل السفلي + بطاقة المتابعة ──
+function tabGo(key){if(key==='home')goHome();else showSection(key);}
+function setTabbar(key){
+  const bar=document.getElementById('tabbar');if(!bar)return;
+  bar.querySelectorAll('.tbb').forEach(b=>b.classList.toggle('on',b.dataset.key===key));
+}
+function renderResume(){
+  const box=document.getElementById('resumeCard');if(!box)return;
+  let k='',un=0;
+  try{k=localStorage.getItem('e2027-last')||'';un=parseInt(localStorage.getItem('e2027-last-unit')||'0',10)||0;}catch(e){}
+  if(!k||k==='search'||k==='stats'||!TITLES[k]){box.hidden=true;return;}
+  const u=(k==='units'&&un)?UNITS_ALL.find(x=>x.n===un):null;
+  box.hidden=false;
+  box.innerHTML=`<div class="rc-main"><small>↩ أكمل من حيث توقفت</small><b>${esc(TITLES[k])}${u?` · Unit ${u.n} · ${esc(u.ar)}`:''}</b></div><button class="btn-p" type="button" onclick="showSection('${k}')">متابعة <span>←</span></button>`;
+  box.classList.remove('fu');void box.offsetWidth;box.classList.add('fu');
+}
+renderResume();
 </script>
 
 <script id="grammar-reference-data-v111">
