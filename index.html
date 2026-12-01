@@ -1193,11 +1193,7 @@ html[data-theme="dark"] .qo.no,html[data-theme="dark"] .uq .qo.no{color:var(--no
 </style>
 <script id="e2027-theme-boot">(function(){try{var t=localStorage.getItem('e2027-theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <script id="e2027-fs-boot">(function(){try{var n=parseInt(localStorage.getItem('e2027-fs')||'0',10);if(n>0&&n<3)document.documentElement.setAttribute('data-fs',String(n));}catch(e){}})();</script>
-<script id="e2027-seen-boot">(function(){try{if(localStorage.getItem('e2027-seen')==='1')document.documentElement.setAttribute('data-e2027-seen','1');}catch(e){}})();</script>
 <style id="e2027-nav-v113">
-/* ── شاشة الترحيب مرة واحدة فقط ── */
-html[data-e2027-seen] #welcomeScreen{display:none}
-
 /* ── بطاقة المتابعة في الرئيسية ── */
 #resumeCard{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 20px;padding:16px 20px;border-radius:18px;background:linear-gradient(120deg,#0c3d46,#0f6f6c);color:#eafffb;box-shadow:0 18px 36px -22px rgba(8,33,40,.85)}
 #resumeCard[hidden]{display:none}
@@ -1336,7 +1332,6 @@ html[data-theme="dark"] .up-chip{background:rgba(255,255,255,.05)}
 function startApp(){
  const w=document.getElementById('welcomeScreen');
  if(!w)return;
- try{localStorage.setItem('e2027-seen','1');}catch(e){}
  w.classList.add('is-leaving');
  window.setTimeout(()=>{w.style.display='none';document.body.classList.add('app-started');},680);
 }
