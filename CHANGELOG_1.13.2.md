@@ -23,4 +23,4 @@
 - `py app/tools/check_release.py`: ناجح (v1.13.2 / versionCode 19 / com.alshallah.english2027).
 - فحص صياغة كتل JavaScript المضمّنة: سليم.
 - في المتصفح: الترحيب → الوحدات → Unit 1، والتبويبات تظهر أولاً و«قواعد الوحدة» نشط، بلا أخطاء console.
-- لم تُبنَ حزمة APK لهذا الإصدار بعد: `E2027_KS_PASS=... py app/tools/build_apk_2027.py`.
+- بُنيت حزمة `انكليزي-السادس-الاعدادي-2027-v1.13.2.apk` (‎633 KB · versionCode 19) وتحقّق `apksigner` من توقيعها، وهي مضمّنة في `app/dist/`.
