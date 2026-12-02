@@ -3523,7 +3523,7 @@ function finishExam(msg){
 
 function showUnitsIndex(){_build('units');window.scrollTo({top:0,behavior:'smooth'});}
 function enterUnit(n){
-  curUnit=n;curSub='lessons';
+  curUnit=n;curSub='grammar';
   const u=UNITS_ALL.find(x=>x.n===n),pb=document.getElementById('pb');if(!u||!pb)return;
   pb.innerHTML=`<div class="unit-detail-shell"><div class="unit-detail-top"><button class="unit-back" type="button" onclick="showUnitsIndex()">→ الوحدات</button><span>تفاصيل الوحدة ${n}</span></div><div id="unitContent"></div></div>`;
   _renderUnit();window.scrollTo({top:0,behavior:'smooth'});
@@ -3573,16 +3573,17 @@ function _renderUnit(){
 
   let h=`<div class="uc-box">
     ${unitHeading(u)}
-    <div class="uc-sub">${esc(u.ar)} · ${u.lessons.length} دروس · ${grList(u.n,'').total} مواضيع قواعدية · ${nex} تمريناً · ${nvoc} مفردة · ${nmq} مفردة · ${nwr} إنشاء ${ucProgressHtml(u.n)}</div>
     <div class="subtabs unit-main-tabs">
-      <button class="stab${curSub==='lessons'?' on':''}" onclick="showUnitSub('lessons',this)">📋 الدروس <span class="cbadge">${u.lessons.length}</span></button>
       <button class="stab${curSub==='grammar'?' on':''}" onclick="showUnitSub('grammar',this)">📐 قواعد الوحدة <span class="cbadge">${grList(u.n,'').total}</span></button>
-      <button class="stab${curSub==='exercises'?' on':''}" onclick="showUnitSub('exercises',this)">✏️ التمارين <span class="cbadge">${nex}</span></button>
       <button class="stab${curSub==='vocab'?' on':''}" onclick="showUnitSub('vocab',this)">🔤 مفردات الوحدة <span class="cbadge">${nvoc}</span></button>
-      <button class="stab${curSub==='writing'?' on':''}" onclick="showUnitSub('writing',this)">✍️ الإنشاء <span class="cbadge">${nwr}</span></button>
       <button class="stab${curSub==='quiz'?' on':''}" onclick="showUnitSub('quiz',this)">🎯 اختبار الوحدة <span class="cbadge">10</span></button>
       <button class="stab${curSub==='search'?' on':''}" onclick="showUnitSub('search',this)">⌕ بحث داخل الوحدة</button>
-    </div>`;
+      <button class="stab${curSub==='lessons'?' on':''}" onclick="showUnitSub('lessons',this)">📋 الدروس <span class="cbadge">${u.lessons.length}</span></button>
+      <button class="stab${curSub==='exercises'?' on':''}" onclick="showUnitSub('exercises',this)">✏️ التمارين <span class="cbadge">${nex}</span></button>
+      <button class="stab${curSub==='writing'?' on':''}" onclick="showUnitSub('writing',this)">✍️ الإنشاء <span class="cbadge">${nwr}</span></button>
+    </div>
+    <div class="uc-sub">${esc(u.ar)} · ${u.lessons.length} دروس · ${grList(u.n,'').total} مواضيع قواعدية · ${nex} تمريناً · ${nvoc} مفردة · ${nmq} مفردة · ${nwr} إنشاء ${ucProgressHtml(u.n)}</div>
+`;
 
   if(curSub==='lessons'){
     h+=`<table class="ltbl">
