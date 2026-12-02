@@ -6,7 +6,9 @@ apksigner, with the existing app/release.jks key (same key as the earlier apps).
 
     py app/tools/build_apk_2027.py
 """
-import io, os, re, sys, glob, shutil, subprocess, zipfile
+import io, os, re, sys, glob, shutil, subprocess, zipfile, tempfile
+
+EXE = '.exe' if os.name == 'nt' else ''
 
 sys.stdout.reconfigure(encoding='utf-8')
 
@@ -15,7 +17,7 @@ APP = os.path.join(ROOT, 'app')
 AND = os.path.join(APP, 'android_english2027')
 WEB_INDEX = os.path.join(APP, 'english2027', 'index.html')
 DIST = os.path.join(APP, 'dist')
-TMP = os.path.join(os.environ.get('TEMP', r'C:\Windows\Temp'), 'e2027build')
+TMP = os.path.join(os.environ.get('TEMP') or tempfile.gettempdir(), 'e2027build')
 KEYSTORE = os.path.join(APP, 'release.jks')
 
 PKG = 'com.alshallah.english2027'
@@ -54,11 +56,11 @@ def find_sdk():
 
 def find_java():
     # 1) project-local JDK (downloaded into .tools/jdk)
-    hits = glob.glob(os.path.join(os.environ.get('TEMP', ''), 'jdk*', 'bin', 'javac.exe'))
-    hits += glob.glob(os.path.join(ROOT, '.tools', 'jdk', '**', 'bin', 'javac.exe'), recursive=True)
-    hits += glob.glob(os.path.join(ROOT, '.tools', 'jdk-*', 'bin', 'javac.exe'))
+    hits = glob.glob(os.path.join(os.environ.get('TEMP', ''), 'jdk*', 'bin', 'javac' + EXE))
+    hits += glob.glob(os.path.join(ROOT, '.tools', 'jdk', '**', 'bin', 'javac' + EXE), recursive=True)
+    hits += glob.glob(os.path.join(ROOT, '.tools', 'jdk-*', 'bin', 'javac' + EXE))
     for c in JAVA_CANDIDATES:
-        if c and os.path.isfile(os.path.join(c, 'bin', 'javac.exe')):
+        if c and os.path.isfile(os.path.join(c, 'bin', 'javac' + EXE)):
             hits.append(os.path.join(c, 'bin', 'javac.exe'))
     if not hits:
         die('JDK (javac) not found — download Temurin 17 into .tools/jdk')
@@ -90,13 +92,13 @@ def main():
     bt = newest_dir(os.path.join(sdk, 'build-tools'), '')
     plat = newest_dir(os.path.join(sdk, 'platforms'), 'android-')
     android_jar = os.path.join(plat, 'android.jar')
-    aapt2 = os.path.join(bt, 'aapt2.exe')
-    zipalign = os.path.join(bt, 'zipalign.exe')
+    aapt2 = os.path.join(bt, 'aapt2' + EXE)
+    zipalign = os.path.join(bt, 'zipalign' + EXE)
     d8_jar = os.path.join(bt, 'lib', 'd8.jar')
     apksigner_jar = os.path.join(bt, 'lib', 'apksigner.jar')
-    java_exe = os.path.join(java, 'bin', 'java.exe')
-    javac = os.path.join(java, 'bin', 'javac.exe')
-    keytool = os.path.join(java, 'bin', 'keytool.exe')
+    java_exe = os.path.join(java, 'bin', 'java' + EXE)
+    javac = os.path.join(java, 'bin', 'javac' + EXE)
+    keytool = os.path.join(java, 'bin', 'keytool' + EXE)
 
     print('SDK     :', sdk)
     print('Build   :', bt)
