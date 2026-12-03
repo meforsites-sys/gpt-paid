@@ -2,7 +2,7 @@
 """Builds a signed APK for ALI MU'IZ ENGLISH 2027 (v1.13.0) without Gradle.
 
 Uses the Android SDK build-tools directly: aapt2 -> javac -> d8 -> zipalign ->
-apksigner, with the existing app/release.jks key (same key as the earlier apps).
+apksigner, with the existing app/release-2027.jks key (same key as the earlier apps).
 
     py app/tools/build_apk_2027.py
 """
@@ -18,7 +18,7 @@ AND = os.path.join(APP, 'android_english2027')
 WEB_INDEX = os.path.join(APP, 'english2027', 'index.html')
 DIST = os.path.join(APP, 'dist')
 TMP = os.path.join(os.environ.get('TEMP') or tempfile.gettempdir(), 'e2027build')
-KEYSTORE = os.path.join(APP, 'release.jks')
+KEYSTORE = os.path.join(APP, 'release-2027.jks')
 
 PKG = 'com.alshallah.english2027'
 MIN_SDK = 24
@@ -28,7 +28,7 @@ VERSION_NAME = '1.14.0'
 OUT_NAME = 'انكليزي-السادس-الاعدادي-2027-v1.14.0.apk'
 # كلمة مرور مفتاح التوقيع تُقرأ من البيئة فقط — لا تُكتب في المستودع
 KS_PASS = os.environ.get('E2027_KS_PASS', '')
-KS_ALIAS = os.environ.get('E2027_KS_ALIAS', 'grammar')
+KS_ALIAS = os.environ.get('E2027_KS_ALIAS', 'e2027')
 
 SDK_CANDIDATES = [
     os.environ.get('ANDROID_HOME'),
@@ -170,10 +170,10 @@ def main():
 
     # 8) sign with the existing release key (do not create a new one)
     if not os.path.isfile(KEYSTORE):
-        die('release.jks not found — refusing to create a new key')
+        die('release-2027.jks not found — refusing to create a new key')
     if not KS_PASS:
-        die('set E2027_KS_PASS to the release.jks password, e.g. E2027_KS_PASS=... py app/tools/build_apk_2027.py')
-    ks_tmp = os.path.join(TMP, 'release.jks')
+        die('set E2027_KS_PASS to the release-2027.jks password, e.g. E2027_KS_PASS=... py app/tools/build_apk_2027.py')
+    ks_tmp = os.path.join(TMP, 'release-2027.jks')
     shutil.copyfile(KEYSTORE, ks_tmp)
     signed = os.path.join(TMP, 'app-signed.apk')
     run([java_exe, '-jar', apksigner_jar, 'sign',
