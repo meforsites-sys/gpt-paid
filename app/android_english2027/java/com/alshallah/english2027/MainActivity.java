@@ -4,7 +4,9 @@ import android.app.Activity;
 import android.content.res.AssetManager;
 import android.net.Uri;
 import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
 import android.view.View;
+import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -15,10 +17,12 @@ import android.webkit.WebViewClient;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 /**
- * غلاف التطبيق: يعرض واجهة الويب المحلية من داخل أصول التطبيق (assets) دون إنترنت.
+ * غلاف التطبيق: يعرض واجهة الويب المحلية من داخل أصول التطبيق (assets) دون إنترنيت،
+ * مع جسر نطق أصلي (TextToSpeech) يُتاح للويب عبر window.AndroidTTS.
  */
 public class MainActivity extends Activity {
 
@@ -26,6 +30,43 @@ public class MainActivity extends Activity {
     private static final String START_URL = "https://app.local/index.html";
 
     private WebView web;
+    private TextToSpeech tts;
+    private volatile boolean ttsReady = false;
+
+    /** جسر النطق الأصلي المتاح للويب باسم window.AndroidTTS. */
+    private class AndroidTTSBridge {
+
+        @JavascriptInterface
+        public boolean available() {
+            return ttsReady && tts != null;
+        }
+
+        @JavascriptInterface
+        public boolean speak(String text, double rate) {
+            if (!ttsReady || tts == null || text == null || text.trim().length() == 0) {
+                return false;
+            }
+            try {
+                float r = (rate > 0.1f && rate < 4.0f) ? (float) rate : 0.9f;
+                tts.setSpeechRate(r);
+                tts.setLanguage(Locale.US);
+                tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "e2027");
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        @JavascriptInterface
+        public void stop() {
+            if (tts != null) {
+                try {
+                    tts.stop();
+                } catch (Exception ignored) {
+                }
+            }
+        }
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,8 +98,23 @@ public class MainActivity extends Activity {
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                // التطبيق يعمل دون إنترنت: نمنع أي تنقل خارجي.
+                // التطبيق يعمل دون إنترنيت: نمنع أي تنقل خارجي.
                 return true;
+            }
+        });
+
+        web.addJavascriptInterface(new AndroidTTSBridge(), "AndroidTTS");
+
+        tts = new TextToSpeech(this, new TextToSpeech.OnInitListener() {
+            @Override
+            public void onInit(int status) {
+                ttsReady = (status == TextToSpeech.SUCCESS);
+                if (ttsReady && web != null) {
+                    try {
+                        tts.setLanguage(Locale.US);
+                    } catch (Exception ignored) {
+                    }
+                }
             }
         });
 
@@ -135,6 +191,12 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         if (web != null) web.onPause();
+        if (tts != null) {
+            try {
+                tts.stop();
+            } catch (Exception ignored) {
+            }
+        }
         super.onPause();
     }
 
@@ -152,6 +214,15 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (tts != null) {
+            try {
+                tts.stop();
+                tts.shutdown();
+            } catch (Exception ignored) {
+            }
+            tts = null;
+            ttsReady = false;
+        }
         if (web != null) {
             web.destroy();
             web = null;
