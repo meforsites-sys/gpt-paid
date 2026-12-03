@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.alshallah.english2027"
-    android:versionCode="19"
-    android:versionName="1.13.2">
+    android:versionCode="20"
+    android:versionName="1.14.0">
 
     <!-- تطبيق تعليمي يعمل دون إنترنت: لا صلاحيات ولا اتصال -->
     <application
-        android:allowBackup="false"
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"

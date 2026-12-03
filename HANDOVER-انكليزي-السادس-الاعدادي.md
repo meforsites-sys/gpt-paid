@@ -150,7 +150,6 @@ py -m http.server 8475 --directory app\web
 |---|---|
 | الملف | `C:\Users\Ali Moez\Desktop\ملف سادس ذكاء\app\release.jks` (3KB) |
 | الاسم (Alias) | `grammar` |
-| كلمة المرور (store+key) | `grammar6` |
 | النوع | RSA 2048 — SHA384withRSA |
 | الصلاحية | حتى **3 نوفمبر 2056** (10950 يوم) — مؤهل لشروط Play |
 | SHA-256 | `50:E0:0F:2E:94:0B:D0:0A:FD:A2:95:EB:2D:2D:B3:01:20:68:81:8B:6E:DB:B5:E6:80:10:09:6F:54:E6:AE:11` |

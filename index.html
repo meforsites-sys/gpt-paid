@@ -2942,7 +2942,7 @@ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 
 // ─── النطق الصوتي (محرك النظام — يعمل دون إنترنت) ───
 let _spkVoice=null;
-function speakEn(text){
+function _spkWebSpeak(text){
   if(!('speechSynthesis' in window)){alert('النطق الصوتي غير مدعوم على هذا الجهاز.');return;}
   const s=window.speechSynthesis;
   try{s.cancel();}catch(e){}
@@ -2952,6 +2952,10 @@ function speakEn(text){
   if(_spkVoice)u.voice=_spkVoice;
   s.speak(u);
 }
+window.speakEN=function(t,r){ t=String(t==null?'':t).trim(); if(!t)return false; r=r||0.9;
+  try{ if(window.AndroidTTS&&window.AndroidTTS.available()){window.AndroidTTS.speak(t,r);return true;} }catch(e){}
+  _spkWebSpeak(t); return true; };
+function speakEn(text){window.speakEN(text);}
 if('speechSynthesis' in window){try{window.speechSynthesis.onvoiceschanged=function(){_spkVoice=null;};}catch(e){}}
 
 function animOut(el,cb){
@@ -2962,6 +2966,7 @@ function animOut(el,cb){
 function goHome(){
   const panel=document.getElementById('contentPanel');
   if(panel.hidden)return;
+  curSection=null;
   animOut(panel,()=>{
     panel.hidden=true;
     ['homeView','heroSection'].forEach(id=>{
@@ -2971,9 +2976,20 @@ function goHome(){
     window.scrollTo({top:0,behavior:'smooth'});
   });
 }
+window.appBack=function(){
+  const panel=document.getElementById('contentPanel');
+  if(panel&&!panel.hidden){
+    const openPop=panel.querySelector('details[open]');
+    if(openPop){openPop.removeAttribute('open');return true;}
+    if(curSection==='units'&&curUnit){showUnitsIndex();return true;}
+    goHome();return true;
+  }
+  return false;
+};
 const TITLES={units:"الوحدات",grammar:"القواعد",exercises:"التمارين",vocabulary:"المفردات",literature:"الأدب",tests:"الاختبار",exam:"الامتحان الشامل",mistakes:"سجل الأخطاء",stats:"إحصائي",search:"البحث"};
 
 function showSection(key){
+  curSection=key;
   const panel=document.getElementById('contentPanel');
   const homeV=document.getElementById('homeView');
   const heroS=document.getElementById('heroSection');
@@ -3184,10 +3200,12 @@ function openUnitWriting(i){curSub='writing';_renderUnit();const el=document.get
 function openUnitPassage(i){curSub='exercises';_renderUnit();focusCard('#ex-'+curUnit+'-'+i+' details');}
 
 let curUnit=1,curSub='lessons';
+let curSection=null;
 
 function _build(key){
   const pb=document.getElementById('pb');
   if(key==='units'){
+    curUnit=null;
     let h=`<h2 class="pt fu">الوحدات الدراسية</h2>
     <p class="ps fu d1">اختر وحدة لعرض مادتها الكاملة. <span style="color:var(--ok);font-weight:800">الوحدة الأولى مكتملة بشكل كامل.</span> باقي الوحدات قيد الإضافة.</p>
     <div class="utabs" id="unitTabs">`;
@@ -3265,6 +3283,7 @@ function _build(key){
   if(key==='stats'){
     pb.innerHTML=`<h2 class="pt fu">إحصائي</h2>
     <div class="statprog fu"><div class="statprog-row"><b>📈 تقدّمك في التمارين</b><span data-totalprog></span></div><div class="statprog-bar"><i data-totalfill></i></div><div class="statprog-foot"><small>يُحفظ التقدّم على جهازك تلقائياً.</small><button type="button" onclick="resetAllProgress()">تصفير كل التقدّم</button></div></div>
+    <div class="statprog fu" id="backupPanel"><div class="statprog-row"><b>💾 نسخة احتياطية من التقدّم</b></div><div class="statprog-foot"><small>انسخ النص واحفظه في مكان آمن، أو الصق نسخة سابقة في المربع ثم اضغط «استرجاع».</small></div><textarea id="bkTextarea" dir="ltr" spellcheck="false" style="width:100%;min-height:90px;margin:10px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:10px;font-size:11px;font-family:'Poppins',monospace" placeholder='{"app":"e2027-progress","v":1,"data":{ ... }}'></textarea><div class="statprog-foot"><button type="button" onclick="e2027ExportProgress()">تصدير نسخة احتياطية</button><button type="button" onclick="e2027ImportProgress()">استرجاع نسخة احتياطية</button></div></div>
     <div class="sg">
       ${[["26","موضوعاً قواعدياً"],["8","وحدات كاملة"],["244","تمرين أدب تفاعلي"],["15","إنشاءً"],["70+","مفردة"],["110","درجة"]].map(([n,l],i)=>`
       <div class="scard pop" style="animation-delay:${i*.07}s"><b>${n}</b><small>${l}</small></div>`).join('')}
@@ -3272,14 +3291,14 @@ function _build(key){
     <div class="about fu d4"><h4>حول التطبيق</h4>
     <table>
       <tr><td>الاسم</td><td>إنكليزي السادس الإعدادي</td></tr>
-      <tr><td>الإصدار</td><td>1.13.2 (versionCode 19)</td></tr>
+      <tr><td>الإصدار</td><td>1.14.0 (versionCode 20)</td></tr>
       <tr><td>المعرّف</td><td style="font-family:'Poppins';font-size:12px">com.sixth.grammar</td></tr>
       <tr><td>المنهج</td><td>English for Iraq · 8 وحدات + الأدب</td></tr>
       <tr><td>المعلم</td><td>الأستاذ علي معز الشلاه</td></tr>
       <tr><td>المركز</td><td>مكتب الوسام · الحلة، بابل</td></tr>
       <tr><td>المحتوى</td><td>من الملازم الرسمية حصراً</td></tr>
       <tr><td>الحالة</td><td>✅ جميع الوحدات 1–8 مكتملة بشكل كامل</td></tr>
-    </table><span class="vbadge">v1.13.2 · versionCode 19</span></div>`;
+    </table><span class="vbadge">v1.14.0 · versionCode 20</span></div>`;
     refreshProgressUI();
     return;
   }
@@ -3322,6 +3341,33 @@ function refreshProgressUI(){
 function toggleExDone(key){if(doneSet.has(key))doneSet.delete(key);else doneSet.add(key);saveDoneSet();refreshProgressUI();}
 function resetUnitProgress(n){const u=UNITS_ALL.find(x=>x.n===n);if(!u)return;if(!confirm('تصفير تقدّم تمارين الوحدة '+n+'؟'))return;for(let i=0;i<(u.exercises||[]).length;i++)doneSet.delete(n+'-'+i);saveDoneSet();refreshProgressUI();}
 function resetAllProgress(){if(!confirm('تصفير كل تقدّم التمارين؟'))return;doneSet.clear();saveDoneSet();refreshProgressUI();}
+function e2027BackupKeys(){
+  const keys=[];
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('e2027')===0)keys.push(k);}}catch(e){}
+  return keys;
+}
+function e2027ExportData(){
+  const out={app:'e2027-progress',v:1,date:new Date().toISOString(),data:{}};
+  e2027BackupKeys().forEach(k=>{try{out.data[k]=localStorage.getItem(k);}catch(e){}});
+  return JSON.stringify(out);
+}
+window.e2027ExportProgress=function(){
+  let s='';
+  try{s=e2027ExportData();}catch(e){s='';}
+  const ta=document.getElementById('bkTextarea');if(ta)ta.value=s;
+  try{if(s&&navigator.clipboard)navigator.clipboard.writeText(s);}catch(e){}
+  return s;
+};
+window.e2027ImportProgress=function(){
+  const ta=document.getElementById('bkTextarea');
+  const raw=ta?ta.value:'';
+  if(!raw||!raw.trim()){alert('\u0627\u0644\u0635\u0642 \u0646\u0635 \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0637\u064a\u0629 \u0641\u064a \u0627\u0644\u0645\u0631\u0628\u0639 \u0623\u0648\u0644\u0627\u064b.');return;}
+  let obj=null;try{obj=JSON.parse(raw);}catch(e){}
+  if(!obj||obj.app!=='e2027-progress'||!obj.data||typeof obj.data!=='object'){alert('\u0627\u0644\u0646\u0635 \u063a\u064a\u0631 \u0635\u0627\u0644\u062d \u2014 \u062a\u0623\u0643\u062f \u0645\u0646 \u0644\u0635\u0642 \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0637\u064a\u0629 \u0643\u0627\u0645\u0644\u0629.');return;}
+  Object.keys(obj.data).forEach(k=>{try{localStorage.setItem(k,String(obj.data[k]));}catch(e){}});
+  alert('\u062a\u0645 \u0627\u0633\u062a\u0631\u062c\u0627\u0639 \u0627\u0644\u062a\u0642\u062f\u0651\u0645 \u0628\u0646\u062c\u0627\u062d.');
+  try{location.reload();}catch(e){}
+};
 
 // ── اختبار الوحدة العشوائي (من مفردات الوحدة) ──
 let uqState=null;
@@ -3521,7 +3567,7 @@ function finishExam(msg){
 
 // ── UNIT VIEW ──
 
-function showUnitsIndex(){_build('units');window.scrollTo({top:0,behavior:'smooth'});}
+function showUnitsIndex(){curUnit=null;_build('units');window.scrollTo({top:0,behavior:'smooth'});}
 function enterUnit(n){
   curUnit=n;curSub='grammar';
   const u=UNITS_ALL.find(x=>x.n===n),pb=document.getElementById('pb');if(!u||!pb)return;

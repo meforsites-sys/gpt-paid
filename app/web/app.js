@@ -7,7 +7,7 @@ var TOPICS = D.topics, UNITS = D.meta.units;
 var byId = {}; TOPICS.forEach(function (t) { byId[t.id] = t; });
 
 /* ---------------- التخزين ---------------- */
-var LS_KEY = 'grammar6_state_v1';
+var LS_KEY = 'e2027_state_v1';
 var S = load();
 function load() {
   try {
@@ -582,7 +582,7 @@ function renderStats() {
 
 /* ================= الامتحان الوزاري ================= */
 var EX = window.EXAM_DATA || { parts: [] };
-var EX_KEY = 'grammar6_exam_v1';
+var EX_KEY = 'e2027_exam_v1';
 var exState = loadExam();
 
 function loadExam() {
