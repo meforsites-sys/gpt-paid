@@ -32,8 +32,8 @@ jobs:
             echo "::error::السر E2027_KS_JKS_B64 غير مضبوط — أضفه من Settings > Secrets and variables > Actions"
             exit 1
           fi
-          echo "$KS_B64" | base64 -d > app/release.jks
-          echo "keystore restored: $(wc -c < app/release.jks) bytes"
+          echo "$KS_B64" | base64 -d > app/release-2027.jks
+          echo "keystore restored: $(wc -c < app/release-2027.jks) bytes"
 
       - name: Build signed APK
         env:
