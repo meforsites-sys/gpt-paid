@@ -21,7 +21,6 @@ MIN_SDK = 24
 TARGET_SDK = 34
 VERSION_CODE = 6
 VERSION_NAME = '1.5'
-KS_PASS = 'grammar6'
 KS_ALIAS = 'grammar'
 
 SDK_CANDIDATES = [

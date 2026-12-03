@@ -16,7 +16,6 @@ MIN_SDK = 24
 TARGET_SDK = 34
 VERSION_CODE = 3
 VERSION_NAME = '3.0'
-KS_PASS = 'grammar6'
 KS_ALIAS = 'grammar'
 
 SDK_CANDIDATES = [os.environ.get('ANDROID_HOME'), os.environ.get('ANDROID_SDK_ROOT'),

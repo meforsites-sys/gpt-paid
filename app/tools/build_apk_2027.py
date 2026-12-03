@@ -23,9 +23,9 @@ KEYSTORE = os.path.join(APP, 'release.jks')
 PKG = 'com.alshallah.english2027'
 MIN_SDK = 24
 TARGET_SDK = 34
-VERSION_CODE = 19
-VERSION_NAME = '1.13.2'
-OUT_NAME = 'انكليزي-السادس-الاعدادي-2027-v1.13.2.apk'
+VERSION_CODE = 20
+VERSION_NAME = '1.14.0'
+OUT_NAME = 'انكليزي-السادس-الاعدادي-2027-v1.14.0.apk'
 # كلمة مرور مفتاح التوقيع تُقرأ من البيئة فقط — لا تُكتب في المستودع
 KS_PASS = os.environ.get('E2027_KS_PASS', '')
 KS_ALIAS = os.environ.get('E2027_KS_ALIAS', 'grammar')

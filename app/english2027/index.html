@@ -2942,7 +2942,7 @@ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 
 // ─── النطق الصوتي (محرك النظام — يعمل دون إنترنت) ───
 let _spkVoice=null;
-function speakEn(text){
+function _spkWebSpeak(text){
   if(!('speechSynthesis' in window)){alert('النطق الصوتي غير مدعوم على هذا الجهاز.');return;}
   const s=window.speechSynthesis;
   try{s.cancel();}catch(e){}
@@ -2952,6 +2952,8 @@ function speakEn(text){
   if(_spkVoice)u.voice=_spkVoice;
   s.speak(u);
 }
+if(!window.speakEN){window.speakEN=_spkWebSpeak;}
+function speakEn(text){window.speakEN(String(text));}
 if('speechSynthesis' in window){try{window.speechSynthesis.onvoiceschanged=function(){_spkVoice=null;};}catch(e){}}
 
 function animOut(el,cb){
@@ -2962,6 +2964,7 @@ function animOut(el,cb){
 function goHome(){
   const panel=document.getElementById('contentPanel');
   if(panel.hidden)return;
+  curSection=null;
   animOut(panel,()=>{
     panel.hidden=true;
     ['homeView','heroSection'].forEach(id=>{
@@ -2971,9 +2974,23 @@ function goHome(){
     window.scrollTo({top:0,behavior:'smooth'});
   });
 }
+window.appBack=function(){
+  const panel=document.getElementById('contentPanel');
+  if(panel&&!panel.hidden){
+    const openPop=panel.querySelector('details[open]');
+    if(openPop){openPop.removeAttribute('open');return true;}
+    if(curSection==='units'){
+      const uc=document.getElementById('unitContent');
+      if(uc){showUnitsIndex();return true;}
+    }
+    goHome();return true;
+  }
+  return false;
+};
 const TITLES={units:"الوحدات",grammar:"القواعد",exercises:"التمارين",vocabulary:"المفردات",literature:"الأدب",tests:"الاختبار",exam:"الامتحان الشامل",mistakes:"سجل الأخطاء",stats:"إحصائي",search:"البحث"};
 
 function showSection(key){
+  curSection=key;
   const panel=document.getElementById('contentPanel');
   const homeV=document.getElementById('homeView');
   const heroS=document.getElementById('heroSection');
@@ -3184,6 +3201,7 @@ function openUnitWriting(i){curSub='writing';_renderUnit();const el=document.get
 function openUnitPassage(i){curSub='exercises';_renderUnit();focusCard('#ex-'+curUnit+'-'+i+' details');}
 
 let curUnit=1,curSub='lessons';
+let curSection=null;
 
 function _build(key){
   const pb=document.getElementById('pb');
@@ -3521,7 +3539,7 @@ function finishExam(msg){
 
 // ── UNIT VIEW ──
 
-function showUnitsIndex(){_build('units');window.scrollTo({top:0,behavior:'smooth'});}
+function showUnitsIndex(){curUnit=null;_build('units');window.scrollTo({top:0,behavior:'smooth'});}
 function enterUnit(n){
   curUnit=n;curSub='grammar';
   const u=UNITS_ALL.find(x=>x.n===n),pb=document.getElementById('pb');if(!u||!pb)return;
