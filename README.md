@@ -33,9 +33,9 @@
 
 | الملف | الحزمة | ملاحظة |
 |---|---|---|
-| [`ALI_MOEZ_ABAAS_ENGLISH_2027_v1.14.1.apk`](app/dist/ALI_MOEZ_ABAAS_ENGLISH_2027_v1.14.1.apk) | `com.alshallah.english2027` · versionCode 21 | ‎633 KB · موقّعة ومبنية من ملفات هذا الإصدار |
+| [`ALI_MOEZ_ABAAS_ENGLISH_2027_v1.14.1.apk`](https://github.com/meforsites-sys/gpt-paid/releases/download/v1.14.1/ALI_MOEZ_ABAAS_ENGLISH_2027_v1.14.1.apk) | `com.alshallah.english2027` · versionCode 21 | ‎497 KB · موقّعة ومبنية من ملفات هذا الإصدار |
 
-1. نزّل ملف الـAPK من صفحة الإصدارات (أو من جذر المستودع مباشرة).
+1. نزّل ملف الـAPK من صفحة الإصدارات.
 2. افتح الملف على الهاتف، وإن ظهر تحذير فاختر **«السماح بالتثبيت من هذا المصدر»**.
 3. بعد التثبيت افتح التطبيق — لا يحتاج إنترنت ولا أي صلاحية.
 
@@ -49,7 +49,7 @@
 
 ```
 index.html                                  التطبيق المعتمد (v1.14.1)
-app/dist/ALI_MOEZ_ABAAS_ENGLISH_2027_v1.14.1.apk  حزمة أندرويد موقّعة (versionCode 21)
+GitHub Releases / v1.14.1               حزمة أندرويد موقّعة (versionCode 21)
 app/
   english2027/index.html                    المصدر المعتمد (نفس ملف الجذر)
   VERSION.json                              الإصدار والحزمة وأسماء الملفات
