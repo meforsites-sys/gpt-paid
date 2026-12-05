@@ -1258,6 +1258,14 @@ html[data-theme="dark"] .qo.no,html[data-theme="dark"] .uq .qo.no{color:var(--no
 .tp-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 .tp-btn{padding:7px 16px;border-radius:10px;border:0;background:#3b6fd4;color:#fff;font-weight:700;cursor:pointer}
 .tp-score{font-weight:700}
+
+.tp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.tp-chip{border:1px solid var(--b2,#d7dce6);background:var(--b1,#fff);color:inherit;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.tp-chip.on{background:#3b6fd4;color:#fff;border-color:#3b6fd4}
+.tp-panel{border:1px solid var(--b2,#d7dce6);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.tp-topic-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.lcard{cursor:pointer;border:1px solid var(--b2,#d7dce6)}
+.lcard .lhint{color:#3b6fd4}
 </style>
 </head>
 <body>
@@ -3235,10 +3243,11 @@ function openUnitTopic(key){
   focusCard('.gc[data-k="'+key+'"]');
 }
 function openUnitWriting(i){curSub='writing';_renderUnit();const el=document.getElementById('wr-'+i);if(el)setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:'start'});flashEl(el);},60);}
-function openUnitPassage(i){curSub='exercises';_renderUnit();focusCard('#ex-'+curUnit+'-'+i+' details');}
+function openUnitPassage(i){curSub='vocab';_renderUnit();focusCard('#ex-'+curUnit+'-'+i+' details');}
 
 let curUnit=1,curSub='lessons';
 let curSection=null;
+let curTp=0,curLesson=-1;
 
 function _build(key){
   const pb=document.getElementById('pb');
@@ -3614,7 +3623,7 @@ function enterUnit(n){
 }
 function showUnit(n,btn){enterUnit(n);}
 function showUnitSub(sub,btn){
-  curSub=sub;
+  curSub=sub;curTp=0;curLesson=-1;
   document.querySelectorAll('.stab').forEach(x=>x.classList.remove('on'));
   if(btn)btn.classList.add('on');
   _renderUnit();
@@ -3637,29 +3646,45 @@ function tpItemHtml(u,ti,ei,it,ii){
   parts.forEach((p,pi)=>{h+=esc(p);if(pi<parts.length-1){h+='<input class="tp-in" dir="ltr" autocomplete="off" autocorrect="off" spellcheck="false" data-u="'+u+'" data-ti="'+ti+'" data-ei="'+ei+'" data-ii="'+ii+'" data-bi="'+pi+'">';}});
   return h+'</div></div>';
 }
+function lessonCardsHtml(u){
+  return '<div class="vgrid">'+u.lessons.map((l,i)=>`<div class="vc fu lcard" style="animation-delay:${i*.03}s" onclick="openUnitLesson(${i})"><span>LESSON ${i+1}${l.p?' · ص '+esc(l.p):''}</span><b dir="ltr">${esc(l.t)}</b><small>${esc(l.ar||'')}</small><small class="lhint">اضغط لعرض الكلمات المفتاحية 🔊</small></div>`).join('')+'</div>';
+}
+function openUnitLesson(i){curLesson=i;_renderUnit();}
+function closeUnitLesson(){curLesson=-1;_renderUnit();}
+function lessonDetailHtml(u){
+  const i=curLesson,l=u.lessons[i];
+  if(!l)return lessonCardsHtml(u);
+  let h='<button class="unit-back" type="button" onclick="closeUnitLesson()">→ كل الدروس</button>';
+  h+='<div class="tp-topic-hd" style="margin:12px 0 4px"><span class="tp-num">'+(i+1)+'</span><b dir="ltr">'+esc(l.t)+'</b>'+(l.ar?'<span>'+esc(l.ar)+'</span>':'')+'</div>';
+  h+='<div class="vsec">🗝️ الكلمات المفتاحية المهمة لهذا الدرس</div>';
+  const secs=(u.vocab||[]).filter(s2=>{const m=String(s2.l||'').match(/(\d+)/);return m&&Number(m[1])===i+1;});
+  h+=secs.length?vocabHtml(secs):'<div class="empty">لا توجد كلمات مفتاحية مسجّلة لهذا الدرس.</div>';
+  return h;
+}
 function topicsHtml(u,cat){
   const list=(E2027_TOPICS[u.n]||[]).map((t,ti)=>[t,ti]).filter(x=>!cat||x[0].cat===cat);
   if(!list.length)return '<div class="empty">لا توجد مواضيع بعد لهذه الوحدة.</div>';
-  let h='<div class="tp-wrap">';
-  list.forEach((x,idx)=>{const t=x[0],ti=x[1];
-    const dn=t.exs.filter((e,ei)=>doneSet.has(tpKey(u.n,ti,ei))).length;
-    h+='<details class="tp-topic"'+(idx===0?' open':'')+'><summary><span class="tp-num">'+(idx+1)+'</span><b>'+esc(t.ar)+'</b><span class="tp-en" dir="ltr">'+esc(t.en||'')+'</span><span class="cbadge">'+dn+'/'+t.exs.length+'</span></summary>';
-    h+='<div class="tp-body">';
-    if(t.src)h+='<div class="tp-src">📘 المصدر: '+esc(t.src)+'</div>';
-    if(t.expl&&t.expl.length)h+='<div class="tp-expl"><b>الشرح:</b><ul>'+t.expl.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
-    t.exs.forEach((ex,ei)=>{
-      const done=doneSet.has(tpKey(u.n,ti,ei));
-      h+='<div class="tp-ex" id="tpx-'+u.n+'-'+ti+'-'+ei+'" data-src="'+esc(ex.src||'')+'">';
-      h+='<div class="tp-exhead"><span class="tp-pill">'+esc(ex.src||'')+'</span>'+(done?'<span class="tp-done">✓ منجز</span>':'')+'</div>';
-      if(ex.ins)h+='<div class="tp-ins">'+esc(ex.ins)+'</div>';
-      ex.items.forEach((it,ii)=>{h+=tpItemHtml(u.n,ti,ei,it,ii);});
-      h+='<div class="tp-actions"><button type="button" class="tp-btn" onclick="tpCheck(this,'+u.n+','+ti+','+ei+')">صحّح إجابتي</button><span class="tp-score"></span></div>';
-      h+='</div>';
-    });
-    h+='</div></details>';
+  if(curTp<0||curTp>=list.length)curTp=0;
+  let h='<div class="tp-chips">'+list.map((x,i)=>'<button type="button" class="tp-chip'+(i===curTp?' on':'')+'" onclick="openTp('+i+')">'+esc(x[0].ar)+'</button>').join('')+'</div>';
+  const x=list[curTp],t=x[0],ti=x[1];
+  const dn=t.exs.filter((e,ei)=>doneSet.has(tpKey(u.n,ti,ei))).length;
+  h+='<div class="tp-panel">';
+  h+='<div class="tp-topic-hd"><span class="tp-num">'+(curTp+1)+'</span><b>'+esc(t.ar)+'</b><span class="tp-en" dir="ltr">'+esc(t.en||'')+'</span><span class="cbadge">'+dn+'/'+t.exs.length+'</span></div>';
+  if(t.src)h+='<div class="tp-src">📖 المصدر: '+esc(t.src)+'</div>';
+  if(t.expl&&t.expl.length)h+='<div class="tp-expl"><b>الشرح:</b><ul>'+t.expl.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+  t.exs.forEach((ex,ei)=>{
+    const done=doneSet.has(tpKey(u.n,ti,ei));
+    h+='<div class="tp-ex" id="tpx-'+u.n+'-'+ti+'-'+ei+'" data-src="'+esc(ex.src||'')+'">';
+    h+='<div class="tp-exhead"><span class="tp-pill">'+esc(ex.src||'')+'</span>'+(done?'<span class="tp-done">✓ منجز</span>':'')+'</div>';
+    if(ex.ins)h+='<div class="tp-ins">'+esc(ex.ins)+'</div>';
+    ex.items.forEach((it,ii)=>{h+=tpItemHtml(u.n,ti,ei,it,ii);});
+    h+='<div class="tp-actions"><button type="button" class="tp-btn" onclick="tpCheck(this,'+u.n+','+ti+','+ei+')">صحّح إجابتي</button><span class="tp-score"></span></div>';
+    h+='</div>';
   });
-  return h+'</div>';
+  h+='</div>';
+  return h;
 }
+function openTp(i){curTp=i;_renderUnit();}
 function tpCheck(btn,u,ti,ei){
   const t=(E2027_TOPICS[u]||[])[ti];if(!t)return;
   const ex=t.exs[ei];if(!ex)return;
@@ -3749,7 +3774,7 @@ function _renderUnit(){
     <div class="subtabs unit-main-tabs">
       <button class="stab${curSub==='lessons'?' on':''}" onclick="showUnitSub('lessons',this)">📋 دروس الوحدة <span class="cbadge">${u.lessons.length}</span></button>
       <button class="stab${curSub==='grammar'?' on':''}" onclick="showUnitSub('grammar',this)">📐 قواعد الوحدة وتمارينها <span class="cbadge">${grList(u.n,'').total}${E2027_TOPICS[u.n]?' · '+tpDoneCount(u.n,'g')+'/'+tpCount(u.n,'g')+' تمرين':''}</span></button>
-      <button class="stab${curSub==='vocab'?' on':''}" onclick="showUnitSub('vocab',this)">🔤 تمارين الكلمات والإسقاطات والتوصيلات <span class="cbadge">${nvoc+nmq+tpCount(u.n,'v')+tpCount(u.n,'r')}</span></button>
+      <button class="stab${curSub==='vocab'?' on':''}" onclick="showUnitSub('vocab',this)">🔤 تمارين المفردات المتنوعة <span class="cbadge">${nvoc+nmq+tpCount(u.n,'v')+tpCount(u.n,'r')}</span></button>
       <button class="stab${curSub==='writing'?' on':''}" onclick="showUnitSub('writing',this)">✍️ انشاءات الوحدة <span class="cbadge">${nwr}</span></button>
       <button class="stab${curSub==='quiz'?' on':''}" onclick="showUnitSub('quiz',this)">🎯 اختبار الوحدة <span class="cbadge">10</span></button>
       <button class="stab${curSub==='search'?' on':''}" onclick="showUnitSub('search',this)">⌕ بحث داخل الوحدة</button>
@@ -3758,11 +3783,7 @@ function _renderUnit(){
 `;
 
   if(curSub==='lessons'){
-    h+=`<table class="ltbl">
-      <tr><th>#</th><th>عنوان الدرس — العنوان العربي</th><th>ص</th></tr>
-      ${u.lessons.map((l,i)=>`<tr><td>${i+1}</td><td><div class="lesson-title-en" dir="ltr">${esc(l.t)}</div>${l.ar?`<div class="lesson-title-ar" dir="rtl">${esc(l.ar)}</div>`:''}</td><td><span class="lesson-page">${l.p}</span></td></tr>`).join('')}
-    </table>
-    ${lessonTopicsHtml(u)}`;
+    h+=(curLesson<0||!u.lessons[curLesson])?lessonCardsHtml(u):lessonDetailHtml(u);
   } else if(curSub==='grammar'){
     const hasApp=(grList(u.n,'').refs.length>0)&&(typeof window.__g11Render==='function');
     h+=`<div id="unitGrammar" class="unit-g11">${hasApp?'':grammarBlockHtml(u.n)}</div>`;
@@ -3771,7 +3792,7 @@ function _renderUnit(){
   } else if(curSub==='vocab'){
     h+=(nvoc?vocabHtml(u.vocab):'');
     h+=nmq?'<div class="vsec" style="margin-top:16px">🔗 الإسقاطات والتوصيلات — تمارين الكتاب</div>'+meaningsHtml(u.meanings):'';
-    if(E2027_TOPICS[u.n]&&tpCount(u.n,'v'))h+='<div class="vsec" style="margin-top:16px">✏️ تمارين الكلمات — كتاب النشاط (فرز، توصيل، تصحيح تلقائي)</div>'+topicsHtml(u,'v');
+    if(E2027_TOPICS[u.n]&&tpCount(u.n,'v'))h+='<div class="vsec" style="margin-top:16px">🎲 تمارين متنوعة — كتاب النشاط (فرز، توصيل، تصحيح تلقائي)</div>'+topicsHtml(u,'v');
     if(E2027_TOPICS[u.n]&&tpCount(u.n,'r'))h+='<div class="vsec" style="margin-top:16px">📖 القراءات والاستيعاب — كتاب النشاط</div>'+topicsHtml(u,'r');
     if(!nvoc&&!nmq&&!tpCount(u.n,'v')&&!tpCount(u.n,'r'))h+='<div class="empty">لا توجد تمارين كلمات.</div>';
   } else if(curSub==='writing'){
