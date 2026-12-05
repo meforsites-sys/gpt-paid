@@ -3607,7 +3607,7 @@ function finishExam(msg){
 
 function showUnitsIndex(){curUnit=null;_build('units');window.scrollTo({top:0,behavior:'smooth'});}
 function enterUnit(n){
-  curUnit=n;curSub='grammar';
+  curUnit=n;curSub='lessons';
   const u=UNITS_ALL.find(x=>x.n===n),pb=document.getElementById('pb');if(!u||!pb)return;
   pb.innerHTML=`<div class="unit-detail-shell"><div class="unit-detail-top"><button class="unit-back" type="button" onclick="showUnitsIndex()">→ الوحدات</button><span>تفاصيل الوحدة ${n}</span></div><div id="unitContent"></div></div>`;
   _renderUnit();window.scrollTo({top:0,behavior:'smooth'});
@@ -3707,6 +3707,14 @@ function tpCheck(btn,u,ti,ei){
     sc.innerHTML='النتيجة: '+right+' / '+total+' — صحّح ما لونه بالأحمر وحاول مرة أخرى.';
   }
 }
+
+const E2027_KEYS={"1":[{"c":"إشارات الزمن — الماضي البسيط","w":"yesterday","m":"أمس"},{"c":"إشارات الزمن — الماضي البسيط","w":"last night","m":"الليلة الماضية"},{"c":"إشارات الزمن — الماضي البسيط","w":"last week","m":"الأسبوع الماضي"},{"c":"إشارات الزمن — الماضي البسيط","w":"ago","m":"منذ (مدة) ماضية"},{"c":"إشارات الزمن — الماضي البسيط","w":"in 2015","m":"في عام 2015"},{"c":"إشارات الزمن — الماضي البسيط","w":"then","m":"ثمّ / بعد ذلك"},{"c":"إشارات الزمن — الماضي البسيط","w":"after that","m":"بعد ذلك"},{"c":"إشارات الزمن — الماضي المستمر","w":"while","m":"بينما / أثناء"},{"c":"إشارات الزمن — الماضي المستمر","w":"when","m":"عندما"},{"c":"إشارات الزمن — الماضي المستمر","w":"as","m":"بينما / لما"},{"c":"إشارات الزمن — الماضي المستمر","w":"all day yesterday","m":"طوال أمس"},{"c":"إشارات الزمن — المضارع التام","w":"ever","m":"في أي وقت (للسؤال)"},{"c":"إشارات الزمن — المضارع التام","w":"never","m":"أبداً (نفي)"},{"c":"إشارات الزمن — المضارع التام","w":"just","m":"للتوّ"},{"c":"إشارات الزمن — المضارع التام","w":"already","m":"بالفعل"},{"c":"إشارات الزمن — المضارع التام","w":"yet","m":"بعدُ (في النفي والسؤال)"},{"c":"إشارات الزمن — المضارع التام","w":"since","m":"منذ (نقطة زمنية)"},{"c":"إشارات الزمن — المضارع التام","w":"for","m":"لمدة (مُدى زمني)"},{"c":"إشارات الزمن — المضارع التام","w":"so far","m":"حتى الآن"},{"c":"إشارات الزمن — المضارع التام","w":"recently","m":"حديثاً"},{"c":"إشارات الزمن — المضارع التام","w":"How long...?","m":"منذ متى...؟"},{"c":"الفعل used to","w":"used to","m":"كان يفعل (عادة ماضية)"},{"c":"الفعل used to","w":"didn't use to","m":"لم يكن يفعل"},{"c":"الفعل used to","w":"Did ... use to...?","m":"هل كنت تفعل...؟"},{"c":"صفات المشاعر -ed / -ing","w":"bored — boring","m":"ملان — مملّ"},{"c":"صفات المشاعر -ed / -ing","w":"interested — interesting","m":"مهتم — مثير للاهتمام"},{"c":"صفات المشاعر -ed / -ing","w":"excited — exciting","m":"متحمّس — مثير للحماس"},{"c":"صفات المشاعر -ed / -ing","w":"tired — tiring","m":"متعب — مجهّر"},{"c":"صفات المشاعر -ed / -ing","w":"surprised — surprising","m":"مفاجأ — مفاجِئ"},{"c":"صفات المشاعر -ed / -ing","w":"confused — confusing","m":"مشوش — مربك"},{"c":"لواحق الصفة والظرف -ful / -fully","w":"careful — carefully","m":"حريص — بحرص"},{"c":"لواحق الصفة والظرف -ful / -fully","w":"useful — usefully","m":"مفيد — بشكل مفيد"},{"c":"لواحق الصفة والظرف -ful / -fully","w":"helpful — helpfully","m":"مساعد — بمساعدة"},{"c":"لواحق الصفة والظرف -ful / -fully","w":"beautiful — beautifully","m":"جميل — بجمال"},{"c":"لواحق الصفة والظرف -ful / -fully","w":"quick — quickly","m":"سريع — بسرعة"},{"c":"لواحق الصفة والظرف -ful / -fully","w":"slow — slowly","m":"بطيء — ببطء"},{"c":"البادئات (Prefixes)","w":"un- (unhappy, unhealthy, unfair)","m":"بادئ نفي: غير سعيد، غير مهذّب، غير عادل"},{"c":"البادئات (Prefixes)","w":"im- / in- (impossible, impolite, incorrect)","m":"بادئ نفي: مستحيل، غير مهذّب، غير صحيح"},{"c":"البادئات (Prefixes)","w":"dis- (dislike, disagree, dishonest)","m":"بادئ نفي: يكره، يخالف، غير أمين"},{"c":"البادئات (Prefixes)","w":"re- (rewrite, retell, rematch)","m":"بادئ إعادة: يكتب من جديد، يعيد السرد"},{"c":"الأفعال الاطلاقية (Phrasal Verbs)","w":"look for","m":"يبحث عن"},{"c":"الأفعال الاطلاقية (Phrasal Verbs)","w":"look after","m":"يعتني بِ"},{"c":"الأفعال الاطلاقية (Phrasal Verbs)","w":"look up","m":"يبحث في المعجم"},{"c":"الأفعال الاطلاقية (Phrasal Verbs)","w":"give up","m":"يستسلم / يتوقف"},{"c":"الأفعال الاطلاقية (Phrasal Verbs)","w":"put on","m":"يلبس"},{"c":"الأفعال الاطلاقية (Phrasal Verbs)","w":"take off","m":"يخلع / يقلع"},{"c":"الأفعال الاطلاقية (Phrasal Verbs)","w":"turn on","m":"يشغّل"},{"c":"الأفعال الاطلاقية (Phrasal Verbs)","w":"turn off","m":"يطفئ"},{"c":"الأفعال الاطلاقية (Phrasal Verbs)","w":"get up","m":"يستيقظ من النوم"},{"c":"الأفعال الاطلاقية (Phrasal Verbs)","w":"wake up","m":"يستيقظ / يُوقظ"},{"c":"عبارات الكمية","w":"a little + غير معدود","m":"قليل من (ماء، وقت...)"},{"c":"عبارات الكمية","w":"a few + معدود","m":"قليل من (كتب، أصدقاء...)"},{"c":"عبارات الكمية","w":"much + غير معدود","m":"كثير (في النفي والسؤال)"},{"c":"عبارات الكمية","w":"many + معدود","m":"كثير"},{"c":"عبارات الكمية","w":"a lot of / lots of","m":"الكثير من (لجميع الأنواع)"},{"c":"عبارات الكمية","w":"some / any","m":"بعض (ثبت / نفي وسؤال)"},{"c":"عبارات الكمية","w":"How much...?","m":"كم الكمية؟"},{"c":"عبارات الكمية","w":"How many...?","m":"كم العدد؟"},{"c":"أفعال غير منتظمة من قطع الوحدة","w":"go — went — gone","m":"يذهب"},{"c":"أفعال غير منتظمة من قطع الوحدة","w":"eat — ate — eaten","m":"يأكل"},{"c":"أفعال غير منتظمة من قطع الوحدة","w":"see — saw — seen","m":"يرى"},{"c":"أفعال غير منتظمة من قطع الوحدة","w":"take — took — taken","m":"يأخذ"},{"c":"أفعال غير منتظمة من قطع الوحدة","w":"buy — bought — bought","m":"يشتري"},{"c":"أفعال غير منتظمة من قطع الوحدة","w":"wear — wore — worn","m":"يلبس"},{"c":"أفعال غير منتظمة من قطع الوحدة","w":"fall — fell — fallen","m":"يسقط"},{"c":"أفعال غير منتظمة من قطع الوحدة","w":"drink — drank — drunk","m":"يشرب"},{"c":"أفعال غير منتظمة من قطع الوحدة","w":"swim — swam — swum","m":"يسبح"},{"c":"أفعال غير منتظمة من قطع الوحدة","w":"write — wrote — written","m":"يكتب"},{"c":"أفعال غير منتظمة من قطع الوحدة","w":"break — broke — broken","m":"يكسر"},{"c":"أفعال غير منتظمة من قطع الوحدة","w":"hurt — hurt — hurt","m":"يؤلم / يجرح"}]};
+function keysHtml(u){
+  const a=E2027_KEYS[u.n]||[];
+  if(!a.length)return '<div class="empty">الكلمات المفتاحية لهذه الوحدة قيد الإعداد.</div>';
+  const cats=[];a.forEach(k=>{let g=cats.find(x=>x.c===k.c);if(!g){g={c:k.c,items:[]};cats.push(g);}g.items.push(k);});
+  return cats.map(g=>`<div class="vsec">${esc(g.c)}</div><div class="vgrid">${g.items.map((k,i)=>`<div class="vc fu" style="animation-delay:${i*.02}s"><span>KEY</span><b dir="ltr">${esc(k.w)}</b><small>${esc(k.m)}</small><button class="spk" type="button" data-w="${esc(k.w)}" onclick="speakEn(this.dataset.w)" aria-label="انطق">&#128266;</button></div>`).join('')}</div>`).join('');
+}
 const UNIT_THEMES={1:{icon:"🩺",label:"Health"},2:{icon:"⚖️",label:"Law and order"},3:{icon:"💼",label:"Careers and choices"},4:{icon:"🎨",label:"Design"},5:{icon:"🧳",label:"Tourism"},6:{icon:"🏦",label:"Money and banking"},7:{icon:"🎓",label:"Education"},8:{icon:"🌿",label:"Natural resources"}};
 function unitHeading(u){const theme=UNIT_THEMES[u.n]||{icon:"📘"};return `<div class="uc-title"><span class="unit-symbol" aria-hidden="true">${theme.icon}</span><span dir="ltr">Unit ${u.n}: ${esc(u.t)}</span></div>`;}
 
@@ -3746,13 +3754,13 @@ function _renderUnit(){
   let h=`<div class="uc-box">
     ${unitHeading(u)}
     <div class="subtabs unit-main-tabs">
-      <button class="stab${curSub==='grammar'?' on':''}" onclick="showUnitSub('grammar',this)">📐 قواعد الوحدة <span class="cbadge">${grList(u.n,'').total}</span></button>
-      ${E2027_TOPICS[u.n]?`<button class="stab${curSub==='topics'?' on':''}" onclick="showUnitSub('topics',this)">📚 المواضيع <span class="cbadge">${tpDoneCount(u.n)}/${tpCount(u.n)}</span></button>`:''}<button class="stab${curSub==='vocab'?' on':''}" onclick="showUnitSub('vocab',this)">🔤 مفردات الوحدة <span class="cbadge">${nvoc}</span></button>
-      <button class="stab${curSub==='quiz'?' on':''}" onclick="showUnitSub('quiz',this)">🎯 اختبار الوحدة <span class="cbadge">10</span></button>
+      <button class="stab${curSub==='lessons'?' on':''}" onclick="showUnitSub('lessons',this)">📋 دروس الوحدة <span class="cbadge">${u.lessons.length}</span></button>
+      <button class="stab${curSub==='grammar'?' on':''}" onclick="showUnitSub('grammar',this)">📐 القواعد وتمارينها <span class="cbadge">${grList(u.n,'').total}${E2027_TOPICS[u.n]?' · '+tpDoneCount(u.n)+'/'+tpCount(u.n)+' تمرين':''}</span></button>
+      <button class="stab${curSub==='vocab'?' on':''}" onclick="showUnitSub('vocab',this)">🔤 تمارين المفردات والإسقاطات <span class="cbadge">${nvoc+nmq}</span></button>
+      <button class="stab${curSub==='keys'?' on':''}" onclick="showUnitSub('keys',this)">🗝️ الكلمات المفتاحية المهمة <span class="cbadge">${(E2027_KEYS[u.n]||[]).length}</span></button>
+      <button class="stab${curSub==='writing'?' on':''}" onclick="showUnitSub('writing',this)">✍️ انشاءات الوحدة <span class="cbadge">${nwr}</span></button>
+      <button class="stab${curSub==='quiz'?' on':''}" onclick="showUnitSub('quiz',this)">🎯 امتحان الوحدة <span class="cbadge">10</span></button>
       <button class="stab${curSub==='search'?' on':''}" onclick="showUnitSub('search',this)">⌕ بحث داخل الوحدة</button>
-      <button class="stab${curSub==='lessons'?' on':''}" onclick="showUnitSub('lessons',this)">📋 الدروس <span class="cbadge">${u.lessons.length}</span></button>
-      <button class="stab${curSub==='exercises'?' on':''}" onclick="showUnitSub('exercises',this)">✏️ التمارين <span class="cbadge">${nex}</span></button>
-      <button class="stab${curSub==='writing'?' on':''}" onclick="showUnitSub('writing',this)">✍️ الإنشاء <span class="cbadge">${nwr}</span></button>
     </div>
     <div class="uc-sub">${esc(u.ar)} · ${u.lessons.length} دروس · ${grList(u.n,'').total} مواضيع قواعدية · ${nex} تمريناً · ${nvoc} مفردة · ${nmq} مفردة · ${nwr} إنشاء ${ucProgressHtml(u.n)}</div>
 `;
@@ -3767,18 +3775,12 @@ function _renderUnit(){
     const hasApp=(grList(u.n,'').refs.length>0)&&(typeof window.__g11Render==='function');
     h+=`<div id="unitGrammar" class="unit-g11">${hasApp?'':grammarBlockHtml(u.n)}</div>`;
     h+=hasApp?grExtrasHtml(u.n):'';
-  } else if(curSub==='exercises'){
-    if(nex){
-      h+=`<div class="exgroup"><div class="exhead"><b>تمارين Unit ${u.n} — ${esc(u.t)}</b><span class="expill">${nex} تمرين</span></div>
-      ${exProgressHtml(u.n)}
-      ${u.exercises.map((b,i)=>`<div class="exwrap" id="ex-${u.n}-${i}">${exCard(b)}${exMarkHtml(u.n+'-'+i)}</div>`).join('')}</div>`;
-    } else h+='<div class="empty">لا توجد تمارين.</div>';
-  } else if(curSub==='topics'){
-    h+=topicsHtml(u);
+    if(E2027_TOPICS[u.n])h+='<div class="vsec" style="margin-top:16px">📚 تمارين القواعد — كتاب النشاط (اسم الموضوع ← الشرح ← التمارين)</div>'+topicsHtml(u);
   } else if(curSub==='vocab'){
-    h+=nvoc?vocabHtml(u.vocab):'<div class="empty">لا توجد مفردات.</div>';
-  } else if(curSub==='meanings'){
-    h+=nmq?meaningsHtml(u.meanings):'<div class="empty">لا توجد تمارين الكتاب.</div>';
+    h+=(nvoc?vocabHtml(u.vocab):'')+(nmq?'<div class="vsec" style="margin-top:16px">🔗 الإسقاطات — تمارين المعاني من الكتاب</div>'+meaningsHtml(u.meanings):'');
+    if(!nvoc&&!nmq)h+='<div class="empty">لا توجد مفردات.</div>';
+  } else if(curSub==='keys'){
+    h+=keysHtml(u);
   } else if(curSub==='writing'){
     h+=nwr?writingHtml(u.writing):'<div class="empty">لا توجد إنشاءات.</div>';
   } else if(curSub==='quiz'){
