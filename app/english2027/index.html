@@ -3083,17 +3083,8 @@ function animOut(el,cb){
   setTimeout(()=>{el.style.transition='';el.style.opacity='';el.style.transform='';cb();},180);
 }
 function goHome(){
-  const panel=document.getElementById('contentPanel');
-  if(panel.hidden)return;
-  curSection=null;
-  animOut(panel,()=>{
-    panel.hidden=true;
-    ['homeView','heroSection'].forEach(id=>{
-      const el=document.getElementById(id);el.hidden=false;
-      el.classList.remove('fu');void el.offsetWidth;el.classList.add('fu');
-    });
-    window.scrollTo({top:0,behavior:'smooth'});
-  });
+  /* v1.14.3: الرئيسية = قائمة الوحدات (showSection يتعامل مع كل الحالات: يخفي البداية، يبني الوحدات، و_build('units') يصفّر curUnit) */
+  showSection('units');
 }
 window.appBack=function(){
   const panel=document.getElementById('contentPanel');
