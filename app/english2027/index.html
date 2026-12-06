@@ -1305,6 +1305,25 @@ html[data-theme="dark"] .qo.no,html[data-theme="dark"] .uq .qo.no{color:var(--no
 .awg4{background:linear-gradient(135deg,#3949ab,#283593)}
 .awg5{background:linear-gradient(135deg,#d81b60,#ad1457)}
 .awg6{background:linear-gradient(135deg,#00acc1,#00838f)}
+
+/* alive cards: shimmer, float, press feedback + tidy typography */
+.aw-card{position:relative;overflow:hidden}
+.aw-card::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.20) 50%,transparent 68%);transform:translateX(-120%);animation:awShine 4.2s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes awShine{0%{transform:translateX(-120%)}45%,100%{transform:translateX(120%)}}
+.aw-card .aw-ico{animation:awBob 2.8s ease-in-out infinite;transition:transform .25s}
+.aw-card:hover .aw-ico{transform:scale(1.14) rotate(-4deg)}
+@keyframes awBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.aw-card:active{transform:scale(.965)}
+.aw-card .aw-go{transition:padding .2s}
+.aw-card:hover .aw-go{padding-left:4px}
+.aw-card b{font-size:15.5px;line-height:1.35;letter-spacing:0}
+.aw-en{display:block;font-family:'Poppins',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.5px;opacity:.92;margin-top:1px}
+.aw-card small{font-size:12px;line-height:1.55;opacity:.9}
+.umc{position:relative}
+.umc .cbadge{position:absolute;top:10px;left:10px}
+.lcard b{line-height:1.35}
+.lcard small{line-height:1.5}
+@media(prefers-reduced-motion:reduce){.aw-card::after{animation:none}.aw-card .aw-ico{animation:none}}
 </style>
 </head>
 <body>
@@ -3662,7 +3681,7 @@ function enterUnit(n){
 }
 function showUnit(n,btn){enterUnit(n);}
 function showUnitSub(sub,btn){
-  curSub=sub;curTp=-1;curLesson=-1;
+  awClick();curSub=sub;curTp=-1;curLesson=-1;
   document.querySelectorAll('.stab').forEach(x=>x.classList.remove('on'));
   if(btn)btn.classList.add('on');
   _renderUnit();
@@ -3688,8 +3707,8 @@ function tpItemHtml(u,ti,ei,it,ii){
 function lessonCardsHtml(u){
   return '<div class="vgrid">'+u.lessons.map((l,i)=>`<div class="vc fu lcard aw-card awg${i%7}" style="animation-delay:${i*.03}s" onclick="openUnitLesson(${i})"><span>LESSON ${i+1}${l.p?' · ص '+esc(l.p):''}</span><b dir="ltr">${esc(l.t)}</b><small>${esc(l.ar||'')}</small><span class="aw-go">افتح الكلمات المفتاحية</span></div>`).join('')+'</div>';
 }
-function openUnitLesson(i){curLesson=i;_renderUnit();}
-function closeUnitLesson(){curLesson=-1;_renderUnit();}
+function openUnitLesson(i){curLesson=i;awClick();_renderUnit();}
+function closeUnitLesson(){curLesson=-1;awClick();_renderUnit();}
 function lessonDetailHtml(u){
   const i=curLesson,l=u.lessons[i];
   if(!l)return lessonCardsHtml(u);
@@ -3712,8 +3731,9 @@ function unitMainCardsHtml(u){
     {k:'quiz',ico:'\uD83C\uDFAF',t:'\u0627\u062e\u062a\u0628\u0627\u0631 \u0627\u0644\u0648\u062d\u062f\u0629',b:'10 \u0623\u0633\u0626\u0644\u0629',d:'\u0627\u062e\u062a\u0628\u0627\u0631 \u0633\u0631\u064a\u0639 \u0639\u0644\u0649 \u0627\u0644\u0648\u062d\u062f\u0629'},
     {k:'search',ico:'\u2315',t:'\u0628\u062d\u062b \u062f\u0627\u062e\u0644 \u0627\u0644\u0648\u062d\u062f\u0629',b:'',d:'\u0627\u0628\u062d\u062b \u0641\u064a \u0643\u0644 \u0645\u062d\u062a\u0648\u0649 \u0627\u0644\u0648\u062d\u062f\u0629'}
   ];
+  const ENS={lessons:'Lessons',grammar:'Grammar & Exercises',vocab:'Vocabulary Drills',passages:'Reading Passages',writing:'Writing',quiz:'Unit Quiz',search:'Search'};
   const GOS={lessons:'افتح الدروس',grammar:'افتح القواعد',vocab:'افتح التمارين',passages:'افتح القطع',writing:'افتح الانشاءات',quiz:'ابدأ الاختبار',search:'افتح البحث'};
-  return '<div class="aw-sec"><div class="aw-sec-t">بطاقات الوحدة</div><div class="aw-sec-s">اختر بطاقة لعرض تفاصيلها</div></div><div class="vgrid aw-grid">'+defs.map((d,i)=>'<button type="button" class="vc fu lcard umc aw-card awg'+i+(curSub===d.k?' on':'')+'" style="animation-delay:'+(i*.04)+'s" onclick="showUnitSub(\''+d.k+'\')"><span class="umc-ico aw-ico">'+d.ico+'</span><b>'+d.t+'</b>'+(d.b?'<span class="cbadge">'+d.b+'</span>':'')+'<small>'+d.d+'</small><span class="aw-go">'+GOS[d.k]+'</span></button>').join('')+'</div>';
+  return '<div class="aw-sec"><div class="aw-sec-t">بطاقات الوحدة</div><div class="aw-sec-s">اختر بطاقة لعرض تفاصيلها</div></div><div class="vgrid aw-grid">'+defs.map((d,i)=>'<button type="button" class="vc fu lcard umc aw-card awg'+i+(curSub===d.k?' on':'')+'" style="animation-delay:'+(i*.04)+'s" onclick="showUnitSub(\''+d.k+'\')"><span class="umc-ico aw-ico">'+d.ico+'</span><b>'+d.t+'</b><span class="aw-en" dir="ltr">'+ENS[d.k]+'</span>'+(d.b?'<span class="cbadge">'+d.b+'</span>':'')+'<small>'+d.d+'</small><span class="aw-go">'+GOS[d.k]+'</span></button>').join('')+'</div>';
 }
 function grammarSectionHtml(u){
   const list=(E2027_TOPICS[u.n]||[]).map((t,ti)=>[t,ti]).filter(x=>x[0].cat==='g');
@@ -3728,7 +3748,7 @@ function grammarSectionHtml(u){
   const x=list[curTp];
   return '<button class="unit-back" type="button" onclick="closeTp()">\u2192 \u0643\u0644 \u0627\u0644\u0645\u0648\u0627\u0636\u064a\u0639 \u0627\u0644\u0642\u0648\u0627\u0639\u062f\u064a\u0629</button>'+tpTopicBodyHtml(u,x[1],x[0]);
 }
-function closeTp(){curTp=-1;_renderUnit();}
+function closeTp(){curTp=-1;awClick();_renderUnit();}
 function tpTopicBodyHtml(u,ti,t){
   const dn=t.exs.filter((e,ei)=>doneSet.has(tpKey(u.n,ti,ei))).length;
   let h='<div class="tp-panel">';
@@ -3762,7 +3782,8 @@ function topicsHtml(u,cat){
   h+=tpTopicBodyHtml(u,x[1],x[0]);
   return h;
 }
-function openTp(i){curTp=i;_renderUnit();}
+function awClick(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;awClick.ctx=awClick.ctx||new AC();const c=awClick.ctx;if(c.state==='suspended')c.resume();const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(620,c.currentTime);o.frequency.exponentialRampToValueAtTime(880,c.currentTime+.09);g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.10,c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.20);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.22);}catch(e){}}
+function openTp(i){curTp=i;awClick();_renderUnit();}
 function tpCheck(btn,u,ti,ei){
   const t=(E2027_TOPICS[u]||[])[ti];if(!t)return;
   const ex=t.exs[ei];if(!ex)return;
