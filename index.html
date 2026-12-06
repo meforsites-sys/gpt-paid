@@ -1324,6 +1324,22 @@ html[data-theme="dark"] .qo.no,html[data-theme="dark"] .uq .qo.no{color:var(--no
 .lcard b{line-height:1.35}
 .lcard small{line-height:1.5}
 @media(prefers-reduced-motion:reduce){.aw-card::after{animation:none}.aw-card .aw-ico{animation:none}}
+
+/* unit-card embodiment: big rotated tile, blob, side stripe, same fonts */
+.aw-card{border-radius:22px;min-height:122px;box-shadow:0 18px 34px -18px rgba(10,43,51,.55),inset 0 1px 0 rgba(255,255,255,.30)}
+.aw-card::before{content:'';position:absolute;width:130px;height:130px;left:-38px;bottom:-64px;border-radius:48% 52% 60% 40%;background:#ffffff30;transform:rotate(-18deg);pointer-events:none}
+.aw-stripe{position:absolute;top:0;right:0;width:8px;height:100%;background:#ffffff5c;border-radius:0 22px 22px 0;pointer-events:none}
+.umc .aw-ico{width:54px;height:54px;border-radius:18px;background:#ffffffb8;box-shadow:0 8px 18px -12px rgba(23,59,69,.4),inset 0 1px 0 #fff;font-size:28px}
+.aw-card:hover .aw-ico{transform:rotate(4deg) scale(1.08)}
+.aw-card b{font:900 17px/1.2 'Tajawal',sans-serif}
+.aw-card .aw-en{font:700 10.5px/1.4 'Poppins',Arial,sans-serif;letter-spacing:.5px}
+.aw-card small{font:700 12.5px/1.55 'Tajawal',sans-serif}
+.aw-card .aw-go{font:800 12.5px/1 'Tajawal',sans-serif}
+.aw-card:hover{transform:translateY(-5px) rotate(-.4deg);filter:saturate(1.08)}
+.aw-card:active{transform:translateY(-1px) scale(.98)}
+.aw-card.on{box-shadow:0 0 0 3px #fff,0 22px 38px -17px rgba(10,43,51,.7)}
+.aw-art{position:absolute;left:8px;bottom:6px;font-size:46px;line-height:1;opacity:.26;transform:rotate(-8deg);filter:drop-shadow(0 5px 7px rgba(0,0,0,.28));pointer-events:none;z-index:0}
+.aw-card>*:not(.aw-art):not(.aw-stripe){position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -3705,7 +3721,7 @@ function tpItemHtml(u,ti,ei,it,ii){
   return h+'</div></div>';
 }
 function lessonCardsHtml(u){
-  return '<div class="vgrid">'+u.lessons.map((l,i)=>`<div class="vc fu lcard aw-card awg${i%7}" style="animation-delay:${i*.03}s" onclick="openUnitLesson(${i})"><span>LESSON ${i+1}${l.p?' · ص '+esc(l.p):''}</span><b dir="ltr">${esc(l.t)}</b><small>${esc(l.ar||'')}</small><span class="aw-go">افتح الكلمات المفتاحية</span></div>`).join('')+'</div>';
+  return '<div class="vgrid">'+u.lessons.map((l,i)=>`<div class="vc fu lcard aw-card awg${i%7}" style="animation-delay:${i*.03}s" onclick="openUnitLesson(${i})"><span class="aw-art" aria-hidden="true">📖</span><span>LESSON ${i+1}${l.p?' · ص '+esc(l.p):''}</span><b dir="ltr">${esc(l.t)}</b><small>${esc(l.ar||'')}</small><span class="aw-go">افتح الكلمات المفتاحية</span></div>`).join('')+'</div>';
 }
 function openUnitLesson(i){curLesson=i;awClick();_renderUnit();}
 function closeUnitLesson(){curLesson=-1;awClick();_renderUnit();}
@@ -3733,7 +3749,7 @@ function unitMainCardsHtml(u){
   ];
   const ENS={lessons:'Lessons',grammar:'Grammar & Exercises',vocab:'Vocabulary Drills',passages:'Reading Passages',writing:'Writing',quiz:'Unit Quiz',search:'Search'};
   const GOS={lessons:'افتح الدروس',grammar:'افتح القواعد',vocab:'افتح التمارين',passages:'افتح القطع',writing:'افتح الانشاءات',quiz:'ابدأ الاختبار',search:'افتح البحث'};
-  return '<div class="aw-sec"><div class="aw-sec-t">بطاقات الوحدة</div><div class="aw-sec-s">اختر بطاقة لعرض تفاصيلها</div></div><div class="vgrid aw-grid">'+defs.map((d,i)=>'<button type="button" class="vc fu lcard umc aw-card awg'+i+(curSub===d.k?' on':'')+'" style="animation-delay:'+(i*.04)+'s" onclick="showUnitSub(\''+d.k+'\')"><span class="umc-ico aw-ico">'+d.ico+'</span><b>'+d.t+'</b><span class="aw-en" dir="ltr">'+ENS[d.k]+'</span>'+(d.b?'<span class="cbadge">'+d.b+'</span>':'')+'<small>'+d.d+'</small><span class="aw-go">'+GOS[d.k]+'</span></button>').join('')+'</div>';
+  return '<div class="aw-sec"><div class="aw-sec-t">بطاقات الوحدة</div><div class="aw-sec-s">اختر بطاقة لعرض تفاصيلها</div></div><div class="vgrid aw-grid">'+defs.map((d,i)=>'<button type="button" class="vc fu lcard umc aw-card awg'+i+(curSub===d.k?' on':'')+'" style="animation-delay:'+(i*.04)+'s" onclick="showUnitSub(\''+d.k+'\')"><span class="aw-stripe" aria-hidden="true"></span><span class="umc-ico aw-ico">'+d.ico+'</span><b>'+d.t+'</b><span class="aw-en" dir="ltr">'+ENS[d.k]+'</span>'+(d.b?'<span class="cbadge">'+d.b+'</span>':'')+'<small>'+d.d+'</small><span class="aw-go">'+GOS[d.k]+'</span></button>').join('')+'</div>';
 }
 function grammarSectionHtml(u){
   const list=(E2027_TOPICS[u.n]||[]).map((t,ti)=>[t,ti]).filter(x=>x[0].cat==='g');
@@ -3742,7 +3758,7 @@ function grammarSectionHtml(u){
     return '<div class="aw-sec"><div class="aw-sec-t">الموضوعات القواعدية</div><div class="aw-sec-s">افتح بطاقة الموضوع ليظهر الشرح والتمارين</div></div>'
       +'<div class="vgrid">'+list.map((x,i)=>{
         const dn=x[0].exs.filter((e,ei)=>doneSet.has(tpKey(u.n,x[1],ei))).length;
-        return '<button type="button" class="vc fu lcard tp-card aw-card awg'+(i%7)+'" style="animation-delay:'+(i*.04)+'s" onclick="openTp('+i+')"><span class="tp-num">'+(i+1)+'</span><b>'+esc(x[0].ar)+'</b><span class="tp-en" dir="ltr">'+esc(x[0].en||'')+'</span><span class="cbadge">'+dn+'/'+x[0].exs.length+'</span><span class="aw-go">افتح الشرح والتمارين</span></button>';
+        return '<button type="button" class="vc fu lcard tp-card aw-card awg'+(i%7)+'" style="animation-delay:'+(i*.04)+'s" onclick="openTp('+i+')"><span class="aw-art" aria-hidden="true">📐</span><span class="tp-num">'+(i+1)+'</span><b>'+esc(x[0].ar)+'</b><span class="tp-en" dir="ltr">'+esc(x[0].en||'')+'</span><span class="cbadge">'+dn+'/'+x[0].exs.length+'</span><span class="aw-go">افتح الشرح والتمارين</span></button>';
       }).join('')+'</div>';
   }
   const x=list[curTp];
