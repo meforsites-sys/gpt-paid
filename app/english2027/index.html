@@ -4410,4 +4410,30 @@ html[data-theme="dark"] .utab-shape{background:#ffffff2e;box-shadow:inset 0 1px 
 .unit-back:hover{background:var(--tllt);border-color:var(--tm);transform:translateX(4px)}
 html[data-theme="dark"] .unit-back{background:#0f262c;color:#eafcf9;border-color:#1d444a}
 @media(max-width:560px){.unit-detail-top{align-items:flex-start;flex-direction:column;gap:9px}.unit-back{width:100%;text-align:center}}
+
+/* ═══ GLOBAL UNIT-CARD THEME: pastel gradients + dark ink + same fonts on ALL cards & tabs ═══ */
+.ec:not(.aw-card),.gc,.g-card,.wcard,.mcard,.qcard,.tp-panel,.empty,.vc:not(.aw-card){border:0;border-radius:20px;color:var(--nv,#173b45);box-shadow:0 14px 28px -20px rgba(10,43,51,.55),inset 0 1px 0 rgba(255,255,255,.5);position:relative;overflow:hidden}
+.ec:not(.aw-card),.qcard{background:linear-gradient(135deg,#e2f3ec,#cfe9df)}
+.gc,.g-card{background:linear-gradient(135deg,#e7f0fb,#d3e5f7)}
+.wcard{background:linear-gradient(135deg,#fff1de,#ffe3c2)}
+.mcard{background:linear-gradient(135deg,#fde9f0,#fbd5e2)}
+.vc:not(.aw-card){background:linear-gradient(135deg,#e4f2e0,#d2e9cd)}
+.tp-panel{background:linear-gradient(135deg,#f3eaf9,#e6d6f2)}
+.empty{background:linear-gradient(135deg,#f4f1e4,#ece7d2);color:var(--mu,#5b7a80)}
+.ec::after,.gc::after,.g-card::after,.wcard::after,.mcard::after,.qcard::after,.tp-panel::after,.vc:not(.aw-card)::after{content:'';position:absolute;top:0;right:0;width:7px;height:100%;background:#ffffff80;border-radius:0 20px 20px 0;pointer-events:none}
+.ec summary,.gc summary{background:transparent!important}
+.ec summary:hover,.gc summary:hover{background:rgba(255,255,255,.55)!important}
+.wcard details summary{background:rgba(255,255,255,.5)!important;border-bottom:1px solid rgba(255,255,255,.6)!important}
+.vsec{background:linear-gradient(135deg,#e0f4f0,#c8e8e1);border-radius:12px;padding:8px 14px;font:800 14px 'Tajawal'}
+.vsec::after{background:#ffffffaa}
+.stab{border-radius:14px!important;background:var(--wh);box-shadow:var(--sh-sm)}
+.stab:hover{transform:translateY(-2px)}
+.stab.on{background:var(--grad)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 18px 34px -22px #0a2b33}
+.stab.on .cbadge{background:#ffffff33!important;color:#fff!important}
+.tools input,.tools select,.sbox{border-radius:12px;box-shadow:var(--sh-sm)}
+.unit-back{border-radius:14px}
+html[data-theme="dark"] .ec:not(.aw-card),html[data-theme="dark"] .gc,html[data-theme="dark"] .g-card,html[data-theme="dark"] .wcard,html[data-theme="dark"] .mcard,html[data-theme="dark"] .qcard,html[data-theme="dark"] .tp-panel,html[data-theme="dark"] .vc:not(.aw-card){background:linear-gradient(135deg,#123a3e,#0d2c2f)!important}
+html[data-theme="dark"] .empty{background:linear-gradient(135deg,#123a3e,#0d2c2f)!important}
+html[data-theme="dark"] .ec::after,html[data-theme="dark"] .gc::after,html[data-theme="dark"] .g-card::after,html[data-theme="dark"] .wcard::after,html[data-theme="dark"] .mcard::after,html[data-theme="dark"] .qcard::after,html[data-theme="dark"] .tp-panel::after,html[data-theme="dark"] .vc:not(.aw-card)::after{background:#ffffff26}
+html[data-theme="dark"] .vsec{background:linear-gradient(135deg,#123a3e,#0d2c2f)}
 </style>
