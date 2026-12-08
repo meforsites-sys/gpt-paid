@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Builds a signed APK for ALI MOEZ ABAAS ENGLISH 2027 (v1.14.2) without Gradle.
+"""Builds a signed APK for ALI MOEZ ABAAS ENGLISH 2027 (v1.14.3) without Gradle.
 
 Uses the Android SDK build-tools directly: aapt2 -> javac -> d8 -> zipalign ->
 apksigner, with the existing app/release-2027.jks key (same key as the earlier apps).
@@ -23,9 +23,9 @@ KEYSTORE = os.path.join(APP, 'release-2027.jks')
 PKG = 'com.alshallah.english2027'
 MIN_SDK = 24
 TARGET_SDK = 34
-VERSION_CODE = 22
-VERSION_NAME = '1.14.2'
-OUT_NAME = 'ALI_MOEZ_ABAAS_ENGLISH_2027_v1.14.2.apk'
+VERSION_CODE = 23
+VERSION_NAME = '1.14.3'
+OUT_NAME = 'ALI_MOEZ_ABAAS_ENGLISH_2027_v1.14.3.apk'
 # كلمة مرور مفتاح التوقيع تُقرأ من البيئة فقط — لا تُكتب في المستودع
 KS_PASS = os.environ.get('E2027_KS_PASS', '')
 KS_ALIAS = os.environ.get('E2027_KS_ALIAS', 'e2027')
