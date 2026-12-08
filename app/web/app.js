@@ -120,6 +120,9 @@ function renderTopicList(filter) {
     var c = el('div', 'topic-card');
     var st = topicStat(t.id);
     var acc = st.answered ? Math.round(st.correct * 100 / st.answered) : null;
+    c.setAttribute('role', 'button');
+    c.tabIndex = 0;
+    c.onkeydown = function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openTopic(t.id); } };
     c.innerHTML =
       '<h3>' + esc(t.ar) + '</h3>' +
       '<div class="en">' + esc(t.en) + '</div>' +
@@ -333,10 +336,10 @@ function renderQuestion() {
        '<button class="btn" id="qNext" hidden>التالي ←</button></div>';
   box.innerHTML = h;
 
-  box.querySelectorAll('.opt').forEach(function (b) {
-    b.onclick = function () { answer(k_(b), b); };
+  // نطاق السؤال الحالي فقط (تجنّب معالجات معلّقة على أسئلة سابقة)
+  box.querySelectorAll('#opts .opt').forEach(function (b) {
+    b.onclick = function () { answer(parseInt(b.dataset.k, 10)); };
   });
-  function k_(b) { return parseInt(b.dataset.k, 10); }
 
   box.querySelector('#qNext').onclick = function () {
     s.i++;
@@ -374,12 +377,13 @@ function answer(k, btn) {
 function renderQuizResult(quit) {
   var s = quizSession;
   if (!s) return;
-  var done = s.answers.filter(function (a) { return a !== undefined; });
-  var right = done.filter(function (a, i) { return a === s.list[i].ans; }).length;
+  var done = [];
+  s.answers.forEach(function (a, i) { if (a !== undefined) done.push({ a: a, q: s.list[i] }); });
+  var right = done.filter(function (d) { return d.a === d.q.ans; }).length;
   var pct = done.length ? Math.round(right * 100 / done.length) : 0;
   var missed = [];
   s.list.forEach(function (q, i) {
-    if (s.answers[i] !== q.ans) missed.push(q);
+    if (s.answers[i] !== undefined && s.answers[i] !== q.ans) missed.push(q);
   });
   var h = '<div class="card center">' +
     '<div class="score-ring" style="--p:' + pct + '%"><div class="v">' + pct + '%<small>' + right + ' من ' + done.length + '</small></div></div>' +
@@ -463,7 +467,8 @@ function startCards(opt) {
   opt.topics.forEach(function (id) { pool = pool.concat(byId[id].cards); });
   if (!pool.length) { toast('لا توجد بطاقات'); return; }
   pool = shuffle(pool.slice());
-  cardSession = { queue: pool.slice(), i: 0, again: [], known: 0, unknown: 0 };
+  S.lastCardTopics = opt.topics.slice(); save();
+  cardSession = { queue: pool.slice(), i: 0, again: [], known: 0, unknown: 0, topics: opt.topics.slice() };
   document.getElementById('cardsSetup').hidden = true;
   document.getElementById('cardsSession').hidden = false;
   showView('cards');
@@ -479,7 +484,10 @@ function renderCard() {
       '<div class="btn-row"><button class="btn" id="cRestart">جولة جديدة</button>' +
       '<button class="btn ghost" id="cBack">القائمة</button></div></div>';
     box.querySelector('#cRestart').onclick = function () {
-      var t = s.queue.slice(); startCards({ topics: Array.from(new Set(t.map(function (c) { return c.topic; }))) });
+      // جولة جديدة من نفس مواضيع الجولة (s.queue يكون فارغًا عند النهاية، فلا يُستخدم)
+      var topics = (s && s.topics && s.topics.length) ? s.topics : Array.from(new Set(S.lastCardTopics || []));
+      if (!topics.length) { toast('اختر المواضيع من القائمة أولًا'); return; }
+      startCards({ topics: topics });
     };
     box.querySelector('#cBack').onclick = function () {
       cardSession = null; box.hidden = true;
@@ -977,7 +985,7 @@ function renderExamResult() {
       var it = r.it;
       h += '<div class="missed"><div class="q"><span class="tag t-teal">' + esc(r.p.label) + '</span> ';
       if (it.type === 'match') h += esc(r.p.words[it.pair]);
-      else h += esc(it.q || it.arrow);
+      else h += esc(it.q || it.arrow || (it.topics ? it.topics.map(function (tp) { return tp.title; }).join(' / ') : ''));
       h += '</div><div class="a">';
       if (it.type === 'match') h += 'الصحيح: <b>' + esc(r.p.keys[it.pair]) + ') ' + esc(r.p.defs.filter(function (d) { return d.k === r.p.keys[it.pair]; })[0].t) + '</b>';
       else if (it.type === 'mcq') h += 'الإجابة: <b>' + esc(it.opts[it.ans]) + '</b>';
