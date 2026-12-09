@@ -1431,7 +1431,7 @@ function startApp(){
  if(!w)return;
  try{localStorage.setItem('e2027-welcome-seen','1');}catch(e){}
  w.classList.add('is-leaving');
- window.setTimeout(()=>{w.style.display='none';document.body.classList.add('app-started');showSection('units');},680);
+ window.setTimeout(()=>{w.style.display='none';document.body.classList.add('app-started');showHome();},680);
 }
 
 // ── الوضع الليلي / النهاري ──
@@ -3106,10 +3106,24 @@ function animOut(el,cb){
   el.style.opacity='0';el.style.transform='translateY(-7px)';
   setTimeout(()=>{el.style.transition='';el.style.opacity='';el.style.transform='';cb();},180);
 }
-function goHome(){
-  /* v1.14.3: الرئيسية = قائمة الوحدات (showSection يتعامل مع كل الحالات: يخفي البداية، يبني الوحدات، و_build('units') يصفّر curUnit) */
-  showSection('units');
+function showHome(){
+  /* الرئيسية = شبكة البطاقات الرئيسية (hero + homeView). القسم المفتوح يُخفى تماماً. */
+  curSection='home'; curUnit=null;
+  try{localStorage.removeItem('e2027-last-section');}catch(e){}
+  const panel=document.getElementById('contentPanel');
+  const homeV=document.getElementById('homeView');
+  const heroS=document.getElementById('heroSection');
+  const show=()=>{
+    if(panel)panel.hidden=true;
+    if(heroS)heroS.hidden=false;
+    if(homeV)homeV.hidden=false;
+    const bc=document.getElementById('bc'); if(bc)bc.textContent='الرئيسية';
+    try{updateCrumbs();}catch(e){}
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+  if(panel&&!panel.hidden){animOut(panel,show);}else{show();}
 }
+function goHome(){ showHome(); }
 window.appBack=function(){
   const panel=document.getElementById('contentPanel');
   if(panel&&!panel.hidden){
@@ -3120,9 +3134,10 @@ window.appBack=function(){
   }
   return false;
 };
-const TITLES={units:"الوحدات",grammar:"القواعد",exercises:"التمارين",vocabulary:"المفردات",literature:"الأدب",tests:"الاختبار",exam:"الامتحان الشامل",mistakes:"سجل الأخطاء",stats:"إحصائي",search:"البحث"};
+const TITLES={home:"الرئيسية",units:"الوحدات",grammar:"القواعد",exercises:"التمارين",vocabulary:"المفردات",literature:"الأدب",tests:"الاختبار",exam:"الامتحان الشامل",mistakes:"سجل الأخطاء",stats:"إحصائي",search:"البحث"};
 
 function updateCrumbs(){try{var lit=document.getElementById('crumbLit');if(!lit)return;if(typeof curSection==='undefined')return;if(curSection!=='literature'){lit.textContent='';return;}var w=(typeof litWork!=='undefined')?litWork:'all';var v=(typeof litView!=='undefined')?litView:'chars';var work=w==='pp'?'Pride and Prejudice':(w==='ay'?'As You Like It':'العملان');var sec=v==='chars'?'الشخصيات':(v==='events'?'الأحداث':(v==='review'?'البطاقات':(v==='exercises'?'التمارين':'الأدب')));lit.textContent=' / '+work+' / '+sec;}catch(e){}}function showSection(key){
+  if(key==='home'){showHome();return;}
   curSection=key;
   try{localStorage.setItem('e2027-welcome-seen','1');localStorage.setItem('e2027-last-section',key);}catch(e){}
   const panel=document.getElementById('contentPanel');
@@ -3134,8 +3149,9 @@ function updateCrumbs(){try{var lit=document.getElementById('crumbLit');if(!lit)
     panel.classList.remove('fu');void panel.offsetWidth;panel.classList.add('fu');
     panel.scrollIntoView({behavior:'smooth',block:'start'});
   };
-  if(!homeV.hidden){animOut(homeV,()=>{homeV.hidden=true;heroS.hidden=true;build();});}
-  else if(!panel.hidden){animOut(panel,()=>build());}
+  /* البطاقات الرئيسية تختفي فوراً عند فتح أي قسم: يبقى القسم المختار وحده ظاهراً */
+  homeV.hidden=true; if(heroS)heroS.hidden=true;
+  if(!panel.hidden){animOut(panel,()=>build());}
   else build();
 }
 
