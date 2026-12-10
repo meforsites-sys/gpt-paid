@@ -2,7 +2,7 @@
 
 تطبيق تعليمي واحد الملف لمادة اللغة الإنكليزية — الصف السادس الإعدادي (العراق)، من إعداد الأستاذ **علي معز الشلاه**. يعمل **دون إنترنت تماماً**: كل المحتوى والخطوط مضمّنة داخل الملف، ولا يطلب أي صلاحية.
 
-**الإصدار المعتمد حالياً: `1.14.3` — versionCode 23.**
+**الإصدار المعتمد حالياً: `1.15` — versionCode 24.**
 
 ## مسار التطبيق
 
@@ -36,7 +36,7 @@
 
 | الملف | الحزمة | ملاحظة |
 |---|---|---|
-| [`ALI_MOEZ_ABAAS_ENGLISH_2027_v1.14.3.apk`](https://github.com/meforsites-sys/gpt-paid/releases/download/v1.14.3/ALI_MOEZ_ABAAS_ENGLISH_2027_v1.14.3.apk) | `com.alshallah.english2027` · versionCode 23 | ‎529 KB · موقّعة ومبنية من ملفات هذا الإصدار |
+| [`ALI_MOEZ_ABAAS_ENGLISH_2027_v1.14.3.apk`](https://github.com/meforsites-sys/gpt-paid/releases/download/v1.14.3/ALI_MOEZ_ABAAS_ENGLISH_2027_v1.14.3.apk) | `com.alshallah.english2027` · versionCode 24 | ‎529 KB · موقّعة ومبنية من ملفات هذا الإصدار |
 
 SHA-256: `b48df3fbe02014e9dd33f011c3ccf68ea38db5e6847ff0d8b68bc68e4e230325`
 
@@ -44,7 +44,7 @@ SHA-256: `b48df3fbe02014e9dd33f011c3ccf68ea38db5e6847ff0d8b68bc68e4e230325`
 2. افتح الملف على الهاتف، وإن ظهر تحذير فاختر **«السماح بالتثبيت من هذا المصدر»**.
 3. بعد التثبيت افتح التطبيق — لا يحتاج إنترنت ولا أي صلاحية.
 
-هذه الحزمة هي مخرج الإصدار 1.14.3 نفسه من `app/english2027/index.html`، وتُعاد بناؤها بأمر واحد كما في قسم «إعادة البناء» أدناه.
+هذه الحزمة هي مخرج الإصدار 1.15 نفسه من `app/english2027/index.html`، وتُعاد بناؤها بأمر واحد كما في قسم «إعادة البناء» أدناه.
 
 ## النسخة على الويب
 
@@ -53,8 +53,8 @@ SHA-256: `b48df3fbe02014e9dd33f011c3ccf68ea38db5e6847ff0d8b68bc68e4e230325`
 ## بنية المستودع
 
 ```
-index.html                                  التطبيق المعتمد (v1.14.3)
-GitHub Releases / v1.14.3               حزمة أندرويد موقّعة (versionCode 23)
+index.html                                  التطبيق المعتمد (v1.15)
+GitHub Releases / v1.15                  حزمة أندرويد موقّعة (versionCode 24)
 app/
   english2027/index.html                    المصدر المعتمد (نفس ملف الجذر)
   VERSION.json                              الإصدار والحزمة وأسماء الملفات
@@ -63,7 +63,7 @@ app/
   tools/build_apk_2027.py                   بناء APK موقّع دون Gradle
   tools/make_v1129_offline.py               تضمين الخطوط وإنتاج index.html
   web/                                      الواجهة الأولى وبياناتها وخطوطها
-CHANGELOG_1.14.3.md                         سجل تغييرات الإصدار الحالي
+CHANGELOG_1.15.md                            سجل تغييرات الإصدار الحالي (يتبعه 1.14.3)
 CHANGELOG_1.13.2.md, CHANGELOG_1.13.1.md, CHANGELOG_1.13.0.md, CHANGELOG_1.12.10.md   سجلات الإصدارات السابقة
 HANDOVER-انكليزي-السادس-الاعدادي.md          وثيقة تسليم المشروع
 ```

@@ -32,3 +32,5 @@ app/build/
 *.pdf
 *.jpg
 *.jpeg
+.keystore-pass
+app/release-2027.jks.bak*
