@@ -1201,16 +1201,13 @@ html[data-theme="dark"] .qo.no,html[data-theme="dark"] .uq .qo.no{color:var(--no
 .spk:hover{opacity:1;transform:scale(1.1)}
 .spk:active{transform:scale(.94)}
 .spk-inline{position:static;display:inline-block;width:26px;height:26px;margin-inline-start:8px;vertical-align:middle;font-size:12px}
-/* ── بطاقات المفردات: السماعة داخل البطاقة + إظهار/إخفاء المعنى ── */
+/* ── بطاقات المفردات: السماعة داخل البطاقة + زر عام فقط لإظهار/إخفاء كل المعاني ── */
 .vtools{display:flex;margin:2px 0 12px}
 .vall-toggle{border:1px solid var(--bd);background:var(--wh);color:var(--nv);border-radius:999px;padding:9px 18px;font:800 13px 'Tajawal',Arial;cursor:pointer;min-height:40px;box-shadow:var(--sh-sm);transition:filter .15s,transform .15s}
 .vall-toggle:hover{filter:brightness(.97)}
 .vall-toggle:active{transform:scale(.97)}
 .vc-foot{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:8px}
 .vc .spk{position:static;width:38px;height:38px;font-size:16px;flex:none}
-.vc-mean-toggle{flex:1;border:1px solid var(--bd);background:var(--wh);color:var(--nv);border-radius:10px;padding:8px 10px;font:800 12px 'Tajawal',Arial;cursor:pointer;min-height:40px;transition:filter .15s,transform .15s}
-.vc-mean-toggle:hover{filter:brightness(.97)}
-.vc-mean-toggle:active{transform:scale(.97)}
 .vc-mean.vc-hide{display:none}
 /* ── الامتحان الشامل ── */
 .exam-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
@@ -1265,6 +1262,10 @@ html[data-theme="dark"] .qo.no,html[data-theme="dark"] .uq .qo.no{color:var(--no
 .tp-opt{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:9px;border:1px solid rgba(128,140,170,.4);cursor:pointer}
 .tp-item.tp-good{border:1px solid #2e9e5b;border-radius:10px;padding:6px 10px}
 .tp-item.tp-bad{border:1px solid #d64545;border-radius:10px;padding:6px 10px}
+.tp-opt.tp-opt-good{border-color:#2e9e5b;background:#effbf4}
+.tp-opt.tp-opt-bad{border-color:#d64545;background:#fff1f1}
+.tp-correct{display:block;margin-top:6px;color:#2e9e5b;font-weight:700;font-size:.95em}
+.tp-correct b{color:#1d7a44}
 .tp-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 .tp-btn{padding:7px 16px;border-radius:10px;border:0;background:#3b6fd4;color:#fff;font-weight:700;cursor:pointer}
 .tp-score{font-weight:700}
@@ -3216,20 +3217,10 @@ function vocabHtml(lessons){
         <span>VOCAB</span><b dir="ltr">${esc(x.w)}</b><small class="vc-mean">${esc(x.m)}</small>
         <div class="vc-foot">
           <button class="spk vspk" type="button" data-w="${esc(x.w)}" onclick="speakEn(this.dataset.w)" aria-label="انطق الكلمة" title="انطق الكلمة">🔊</button>
-          <button class="vc-mean-toggle" type="button" onclick="vcToggleMean(this)" aria-expanded="true">إخفاء المعنى</button>
         </div>
       </div>`).join('')}
     </div>`).join('');
   return '<div class="vwrap">'+head+body+'</div>';
-}
-function vcToggleMean(btn){
-  if(!btn)return;
-  var card=btn.closest('.vc');if(!card)return;
-  var mean=card.querySelector('.vc-mean');if(!mean)return;
-  var hide=!mean.classList.contains('vc-hide');
-  mean.classList.toggle('vc-hide',hide);
-  btn.textContent=hide?'إظهار المعنى':'إخفاء المعنى';
-  btn.setAttribute('aria-expanded',String(!hide));
 }
 function vcToggleAll(btn){
   if(!btn)return;
@@ -3238,8 +3229,6 @@ function vcToggleAll(btn){
   var hideAll=false,i;
   for(i=0;i<means.length;i++){if(!means[i].classList.contains('vc-hide')){hideAll=true;break;}}
   for(i=0;i<means.length;i++){means[i].classList.toggle('vc-hide',hideAll);}
-  var toggles=root.querySelectorAll('.vc-mean-toggle');
-  for(i=0;i<toggles.length;i++){toggles[i].textContent=hideAll?'إظهار المعنى':'إخفاء المعنى';toggles[i].setAttribute('aria-expanded',String(!hideAll));}
   btn.textContent=hideAll?'إظهار كل المعاني':'إخفاء كل المعاني';
   btn.setAttribute('aria-expanded',String(!hideAll));
 }
@@ -3757,6 +3746,7 @@ function tpDoneCount(u,cat){const a=E2027_TOPICS[u]||[];let d=0;a.forEach((t,ti)
 function tpNorm(v){return String(v==null?'':v).toLowerCase().replace(/[\u2018\u2019\u02BC\u00B4`]/g,"'").replace(/[.!]+$/,'').replace(/\s+/g,' ').trim();}
 function tpSrc(item){return (item&&item.src)?String(item.src):'';}
 function tpItemHtml(u,ti,ei,it,ii){
+  u=(u&&typeof u==='object')?u.n:u;
   if(it.opts){
     let h='<div class="tp-item" data-mcq="'+ii+'"><div class="tp-q" dir="ltr">'+esc(it.q)+'</div><div class="tp-opts">';
     it.opts.forEach((o,oi)=>{h+='<label class="tp-opt"><input type="radio" name="tp-'+u+'-'+ti+'-'+ei+'-'+ii+'" value="'+oi+'"><span dir="ltr">'+esc(o)+'</span></label>';});
@@ -3813,18 +3803,19 @@ function grammarSectionHtml(u){
 }
 function closeTp(){curTp=-1;awClick();_renderUnit();}
 function tpTopicBodyHtml(u,ti,t){
-  const dn=t.exs.filter((e,ei)=>doneSet.has(tpKey(u.n,ti,ei))).length;
+  const un=(u&&typeof u==='object')?u.n:u;
+  const dn=t.exs.filter((e,ei)=>doneSet.has(tpKey(un,ti,ei))).length;
   let h='<div class="tp-panel">';
   h+='<div class="tp-topic-hd"><b>'+esc(t.ar)+'</b><span class="tp-en" dir="ltr">'+esc(t.en||'')+'</span><span class="cbadge">'+dn+'/'+t.exs.length+'</span></div>';
   if(t.src)h+='<div class="tp-src">\uD83D\uDCD6 \u0627\u0644\u0645\u0635\u062f\u0631: '+esc(t.src)+'</div>';
   if(t.expl&&t.expl.length)h+='<div class="tp-expl"><b>\u0627\u0644\u0634\u0631\u062d:</b><ul>'+t.expl.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
   t.exs.forEach((ex,ei)=>{
-    const done=doneSet.has(tpKey(u.n,ti,ei));
-    h+='<div class="tp-ex" id="tpx-'+u+'-'+ti+'-'+ei+'" data-src="'+esc(ex.src||'')+'">';
+    const done=doneSet.has(tpKey(un,ti,ei));
+    h+='<div class="tp-ex" id="tpx-'+un+'-'+ti+'-'+ei+'" data-src="'+esc(ex.src||'')+'">';
     h+='<div class="tp-exhead"><span class="tp-pill">'+esc(ex.src||'')+'</span>'+(done?'<span class="tp-done">\u2713 \u0645\u0646\u062c\u0632</span>':'')+'</div>';
     if(ex.ins)h+='<div class="tp-ins">'+esc(ex.ins)+'</div>';
-    ex.items.forEach((it,ii)=>{h+=tpItemHtml(u,ti,ei,it,ii);});
-    h+='<div class="tp-actions"><button type="button" class="tp-btn" onclick="tpCheck(this,'+u+','+ti+','+ei+')">\u0635\u062d\u0651\u062d \u0625\u062c\u0627\u0628\u062a\u064a</button><span class="tp-score"></span></div>';
+    ex.items.forEach((it,ii)=>{h+=tpItemHtml(un,ti,ei,it,ii);});
+    h+='<div class="tp-actions"><button type="button" class="tp-btn" onclick="tpCheck(this,'+un+','+ti+','+ei+')">\u0635\u062d\u0651\u062d \u0625\u062c\u0627\u0628\u062a\u064a</button><span class="tp-score"></span></div>';
     h+='</div>';
   });
   h+='</div>';
@@ -3848,6 +3839,8 @@ function topicsHtml(u,cat){
 function awClick(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;awClick.ctx=awClick.ctx||new AC();const c=awClick.ctx;if(c.state==='suspended')c.resume();const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(620,c.currentTime);o.frequency.exponentialRampToValueAtTime(880,c.currentTime+.09);g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.10,c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.20);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.22);}catch(e){}}
 function openTp(i){curTp=i;awClick();_renderUnit();}
 function tpCheck(btn,u,ti,ei){
+  u=parseInt(u,10); ti=parseInt(ti,10); ei=parseInt(ei,10);
+  if(isNaN(u)||isNaN(ti)||isNaN(ei))return;
   const t=(E2027_TOPICS[u]||[])[ti];if(!t)return;
   const ex=t.exs[ei];if(!ex)return;
   const box=document.getElementById('tpx-'+u+'-'+ti+'-'+ei);if(!box)return;
@@ -3857,11 +3850,27 @@ function tpCheck(btn,u,ti,ei){
       total++;
       const wrap=box.querySelector('[data-mcq="'+ii+'"]');
       const sel=box.querySelector('input[name="tp-'+u+'-'+ti+'-'+ei+'-'+ii+'"]:checked');
-      wrap.classList.remove('tp-good','tp-bad');
-      if(sel&&+sel.value===it.a){right++;wrap.classList.add('tp-good');}
-      else{
-        wrap.classList.add('tp-bad');
-        recordMistake({q:it.q,correct:it.opts[it.a],wrong:sel?it.opts[+sel.value]:'',opts:it.opts,src:tpSrc(ex)});
+      const selIdx=sel?+sel.value:null;
+      const ok=(selIdx===it.a);
+      if(wrap){
+        wrap.classList.remove('tp-good','tp-bad');
+        wrap.querySelectorAll('.tp-correct').forEach(el=>el.remove());
+        const labels=wrap.querySelectorAll('.tp-opt');
+        labels.forEach(lb=>lb.classList.remove('tp-opt-good','tp-opt-bad'));
+        const goodLabel=labels[it.a];
+        if(goodLabel)goodLabel.classList.add('tp-opt-good');
+        if(ok){right++;wrap.classList.add('tp-good');}
+        else{
+          wrap.classList.add('tp-bad');
+          if(selIdx!=null&&labels[selIdx]&&selIdx!==it.a)labels[selIdx].classList.add('tp-opt-bad');
+          const corr=document.createElement('span');
+          corr.className='tp-correct';
+          corr.textContent='الإجابة الصحيحة: '+it.opts[it.a];
+          wrap.appendChild(corr);
+        }
+      }else if(ok){right++;}
+      if(!ok){
+        try{recordMistake({q:it.q,correct:it.opts[it.a],wrong:(selIdx!=null?it.opts[selIdx]:''),opts:it.opts,src:tpSrc(ex)});}catch(e){}
       }
     }else{
       total++;
@@ -3881,17 +3890,26 @@ function tpCheck(btn,u,ti,ei){
         }
       });
       if(all){right++;}
-      else{recordMistake({q:it.q,correct:it.blanks.map(a=>a[0]).join(' | '),wrong:vals.join(' | '),src:tpSrc(ex)});}
+      else{try{recordMistake({q:it.q,correct:it.blanks.map(a=>a[0]).join(' | '),wrong:vals.join(' | '),src:tpSrc(ex)});}catch(e){}}
     }
   });
   const key=tpKey(u,ti,ei),sc=box.querySelector('.tp-score');
-  if(right===total){
-    doneSet.add(key);saveDoneSet();refreshProgressUI();
-    sc.innerHTML='<span style="color:#2e9e5b">أحسنت! '+right+' / '+total+' ✓</span>';
-    const hd=box.querySelector('.tp-done');if(!hd){const eh=box.querySelector('.tp-exhead');if(eh)eh.insertAdjacentHTML('beforeend','<span class="tp-done">✓ منجز</span>');}
-  }else{
-    doneSet.delete(key);saveDoneSet();refreshProgressUI();
-    sc.innerHTML='النتيجة: '+right+' / '+total+' — صحّح ما لونه بالأحمر وحاول مرة أخرى.';
+  try{
+    if(total>0&&right===total){
+      doneSet.add(key);saveDoneSet();refreshProgressUI();
+      const hd=box.querySelector('.tp-done');if(!hd){const eh=box.querySelector('.tp-exhead');if(eh)eh.insertAdjacentHTML('beforeend','<span class="tp-done">✓ منجز</span>');}
+    }else{
+      doneSet.delete(key);saveDoneSet();refreshProgressUI();
+    }
+  }catch(e){}
+  if(sc){
+    if(total>0&&right===total){
+      sc.innerHTML='<span style="color:#2e9e5b">أحسنت! '+right+' / '+total+' ✓</span>';
+    }else if(total>0){
+      sc.innerHTML='النتيجة: '+right+' / '+total+' — صحّح ما لونه بالأحمر وحاول مرة أخرى.';
+    }else{
+      sc.textContent='لا توجد أسئلة للتصحيح.';
+    }
   }
 }
 
