@@ -63,6 +63,10 @@ def find_java():
         if c and os.path.isfile(os.path.join(c, 'bin', 'javac' + EXE)):
             hits.append(os.path.join(c, 'bin', 'javac.exe'))
     if not hits:
+        which = shutil.which('javac' + EXE)
+        if which:
+            hits.append(which)
+    if not hits:
         die('JDK (javac) not found — download Temurin 17 into .tools/jdk')
     return os.path.dirname(os.path.dirname(hits[0]))
 

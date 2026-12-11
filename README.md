@@ -93,3 +93,7 @@ E2027_KS_PASS=... py app/tools/build_apk_2027.py   # ينتج APK موقّعاً
 ## حدود التحقق
 
 الملف اختُبر بفحص البنية (`check_release.py`) وفحص تصريف كل كتل JavaScript المضمّنة، وتشغيل الصفحة في متصفح سطح المكتب (الترحيب → بطاقات الوحدات → صفحة الوحدة بالبطاقات الرئيسية). **لم يُشغَّل بعد على هاتف أندرويد فعلي**، ويُنصح بتجربة البطاقات السبع والبحث والنطق الصوتي والتصحيح التلقائي على الجهاز بعد التثبيت. حزمة 1.14.3 بُنيت بـ `aapt2 → javac → d8 → zipalign → apksigner`، وتحقّق `apksigner` من توقيعها (V3)، و`aapt2 dump badging` يعرض `versionCode='23'` و`versionName='1.14.3'`.
+
+## بناء APK عبر GitHub Actions
+- الـ workflow `.github/workflows/build-apk.yml` يبني الـ APK الموقّع بمفتاح `release-2027.jks` عند تغييرات `main` وينشره في GitHub Release باسم `v<الإصدار>`.
+- يتطلب سرّين في `Settings > Secrets and variables > Actions`: `E2027_KS_JKS_B64` (المفتاح بصيغة base64) و`E2027_KS_PASS` (كلمة مروره). لا تُرفع ملفات `*.jks` أو كلمات المرور إلى المستودع أبداً.
