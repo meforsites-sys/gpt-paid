@@ -3964,6 +3964,7 @@ function _renderUnit(){
   } else if(curSub==='grammar'){
     h+=grammarSectionHtml(u);
   } else if(curSub==='vocab'){
+    h+=(typeof q3Html==='function'?q3Html(u):'');
     h+=(nvoc?vocabHtml(u.vocab):'');
     h+=nmq?'<div class="vsec" style="margin-top:16px">🔗 الإسقاطات والتوصيلات — تمارين الكتاب</div>'+meaningsHtml(u.meanings):'';
     if(E2027_TOPICS[u.n]&&tpCount(u.n,'v'))h+='<div class="vsec" style="margin-top:16px">🎲 تمارين متنوعة — كتاب النشاط (فرز، توصيل، تصحيح تلقائي)</div>'+topicsHtml(u,'v');
@@ -5032,4 +5033,149 @@ html[data-theme="dark"] .exam-timer{background:#123a3f!important;color:#8ff0e2!i
     }).observe(document.body,{childList:true,subtree:true});
   }
 })();
+</script>
+
+<!-- Q3 ORIGINAL — إسقاطات وإملاء أصلية بنفس تسلسل الوحدات (دون نسخ أي ملزمة) -->
+<style id="e2027-q3-original">
+.q3-wrap{margin-top:18px}
+.q3-sec{margin:0 0 18px}
+.q3-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.q3-badge{background:linear-gradient(120deg,#0b7a6e,#3565b8,#8a5bb5);color:#fff;font-weight:900;border-radius:999px;padding:7px 14px;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
+.q3-head b{font-size:17px}
+.q3-head .q3-en{color:var(--mu,#5e7a7e);font-size:13px}
+.q3-note{color:var(--mu,#5e7a7e);font-size:13px;line-height:1.8;margin:0 0 10px}
+.q3-box{display:flex;flex-wrap:wrap;gap:8px;background:var(--wh,#fff);border:1.5px dashed var(--tl,#0e8f84);border-radius:16px;padding:12px;margin:0 0 12px}
+.q3-chip{border:1px solid var(--bd,#dfeae7);background:var(--tllt,#e6f6f3);color:var(--ink,#0f262c);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}
+.q3-chip:active{transform:scale(.96)}
+.q3-chip.used{opacity:.45;text-decoration:line-through}
+.q3-rule{background:var(--wh,#fff);border:1px solid var(--bd,#dfeae7);border-radius:16px;padding:13px 16px;margin:0 0 12px;line-height:1.9;font-size:15px}
+.q3-rule b{color:var(--tl,#0b7a6e)}
+.q3-rule ul{margin:6px 0 0;padding-inline-start:20px}
+.q3-rule li{unicode-bidi:plaintext;text-align:start}
+.q3-item{background:var(--wh,#fff);border:1px solid var(--bd,#dfeae7);border-radius:16px;padding:13px 15px;margin:0 0 10px}
+.q3-q{font-size:16px;line-height:2.1;overflow-wrap:anywhere}
+.q3-num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tl,#0b7a6e);color:#fff;font-size:13px;font-weight:900;margin-inline-end:7px;vertical-align:middle}
+.q3-hint{color:var(--mu,#5e7a7e);font-size:14px;line-height:1.85;margin-top:2px}
+.q3-in{display:inline-block;width:170px;max-width:78%;min-height:44px;padding:7px 11px;border-radius:11px;border:1.5px solid var(--bd,#c9d8d4);background:var(--paper,#f1f6f5);color:var(--ink,#0f262c);font:inherit;font-size:16px;text-align:center;vertical-align:middle}
+.q3-in:focus{outline:3px solid rgba(18,165,148,.35);border-color:var(--tl,#0b7a6e)}
+.q3-in.tp-ok{border-color:#2e9e5b;background:rgba(46,158,91,.10)}
+.q3-in.tp-bad{border-color:#d64545;background:rgba(214,69,69,.08)}
+.q3-ans{color:#1e7a46;font-weight:800;font-size:14px;margin-inline-start:8px;white-space:nowrap}
+.q3-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+.q3-btn{min-height:48px;border:0;border-radius:14px;padding:10px 22px;background:linear-gradient(120deg,#0b7a6e,#3565b8);color:#fff;font-size:15px;font-weight:900;cursor:pointer}
+.q3-btn:active{transform:scale(.97)}
+.q3-score{font-weight:800;font-size:15px}
+.q3-done{color:#1e7a46;font-weight:900}
+html[data-theme="dark"] .q3-box,html[data-theme="dark"] .q3-rule,html[data-theme="dark"] .q3-item{background:#0e2228;border-color:#1d383e}
+html[data-theme="dark"] .q3-chip{background:#123a3f;color:#eafcf9;border-color:#1d383e}
+html[data-theme="dark"] .q3-in{background:#08161b;color:#eafcf9;border-color:#2a4a50}
+html[data-theme="dark"] .q3-ans,html[data-theme="dark"] .q3-done{color:#5ee0a0}
+@media (max-width:520px){.q3-in{width:150px}.q3-q{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.q3-chip,.q3-btn{transition:none}}
+</style>
+<script id="e2027-q3-original-js">
+/* Q3 ORIGINAL — original drops (Q3/A) + spelling (Q3/C) per unit, same
+   sequence (unit order, drops then spelling). All sentences, hints, rules
+   and answers were authored for this app; no booklet material is copied.
+   Reuses tpNorm/recordMistake/doneSet/addXP from the existing engine. */
+const E2027_Q3={"1":{"box":["bandage","dizzy","medicine","shoulder","cough","treatment","healthy","exercise","temperature","appointment"],"drops":[["After the match, he put a ____ around his injured wrist.","بعد المباراة وضع ____ حول معصمه المصاب.","bandage"],["She felt ____ when she stood up too quickly, so she sat down again.","شعرت بـ____ عندما وقفت بسرعة، فجلست مرة أخرى.","dizzy"],["Take this ____ after food, twice a day.","خذ هذا ____ بعد الطعام، مرتين في اليوم.","medicine"],["I cannot lift the bag because my ____ hurts.","لا أستطيع رفع الحقيبة لأن ____ يؤلمني.","shoulder"],["Cover your mouth when you ____ in class.","غطِّ فمك عندما ____ في الصف.","cough"],["The doctor said the ____ would take two weeks.","قال الطبيب إن ____ سيستغرق أسبوعين.","treatment"],["Eating vegetables and sleeping well helps you stay ____.","أكل الخضروات والنوم الجيد يساعدانك على البقاء ____.","healthy"],["A short walk is good ____ for beginners.","المشي القصير ____ جيدة للمبتدئين.","exercise"],["The nurse checked his ____ before giving him water.","فحصت الممرضة ____ قبل أن تعطيه الماء.","temperature"],["I have an ____ with the dentist on Thursday.","عندي ____ مع طبيب الأسنان يوم الخميس.","appointment"]],"spell_title":"المقارنة والتفضيل في الصفات","spell_en":"Comparatives & superlatives","rule":["الصفة القصيرة: نضيف ‎-er‎ للمقارنة و‎-est‎ للتفضيل: cold → colder → the coldest.","إذا انتهت الصفة بـ e نضيف ‎-r / -st‎ فقط: nice → nicer → the nicest.","إذا انتهت بساكن + y تتحول y إلى i: happy → happier → the happiest.","إذا انتهت بساكن واحد قبله حرف علة واحد نضاعف الساكن: big → bigger، hot → hotter.","الصفة الطويلة: more / the most قبلها، وشواذ مهمة: good → better → the best، bad → worse → the worst."],"spell":[["This road is ____ (busy) than the one near our school.","اكتب صيغة المقارنة من busy.","busier"],["Winter nights are ____ (cold) than autumn nights.","اكتب صيغة المقارنة من cold.","colder"],["That was the ____ (happy) day of my life.","اكتب صيغة التفضيل من happy.","happiest"],["My bag is ____ (heavy) than yours.","اكتب صيغة المقارنة من heavy.","heavier"],["This exercise is ____ (easy) than the last one.","اكتب صيغة المقارنة من easy.","easier"],["He runs ____ (fast) than his brother.","اكتب صيغة المقارنة من fast.","faster"],["This box is ____ (big) than that one.","اكتب صيغة المقارنة من big مع مضاعفة الحرف الأخير.","bigger"],["Today is ____ (hot) than yesterday.","اكتب صيغة المقارنة من hot مع مضاعفة الحرف الأخير.","hotter"],["English is ____ (useful) than I thought.","صفة طويلة: استخدم more قبلها.","more useful"],["She is the ____ (good) player in the team.","صيغة تفضيل شاذة من good.","best"]]},"2":{"box":["evidence","witness","arrest","crime","customs","baggage","prevent","identify","duty","reliable"],"drops":[["Police found new ____ at the scene.","وجدت الشرطة ____ جديداً في مكان الحادث.","evidence"],["A ____ saw the man leave the shop at nine.","رأى ____ الرجل يغادر المتجر في التاسعة.","witness"],["Officers had to ____ the thief after a short chase.","اضطر الضباط إلى ____ اللص بعد مطاردة قصيرة.","arrest"],["Stealing a car is a serious ____.","سرقة سيارة ____ خطيرة.","crime"],["Travellers must show some goods at ____ when they arrive.","يجب على المسافرين إظهار بعض البضائع عند ____ عند وصولهم.","customs"],["Please keep your ____ with you at the airport.","يرجى إبقاء ____ معك في المطار.","baggage"],["Locking the door can ____ theft.","قفل الباب يمكن أن ____ السرقة.","prevent"],["Can you ____ the man in this photograph?","هل تستطيع ____ الرجل في هذه الصورة؟","identify"],["It is every citizen's ____ to obey the law.","من ____ كل مواطن أن يطيع القانون.","duty"],["We need a ____ guard for the night shift.","نحتاج إلى حارس ____ للوردية الليلية.","reliable"]],"spell_title":"تصريف الأفعال: الماضي والتصريف الثالث","spell_en":"Past forms & past participles","rule":["الفعل المنتظم ينتهي بـ ‎-ed‎: finish → finished.","إذا انتهى الفعل بـ e نضيف ‎-d‎ فقط، وإذا انتهى بساكن + y تتحول إلى ‎-ied‎: try → tried.","إذا انتهى بساكن واحد قبله علة واحدة نضاعف الساكن: stop → stopped، plan → planned.","أفعال شاذة يجب حفظ تصريفها الثالث: break → broken، write → written، choose → chosen، send → sent، lose → lost."],"spell":[["The window has been ____ (break) by the ball.","اكتب التصريف الثالث من break.","broken"],["She has ____ (write) three emails today.","اكتب التصريف الثالث من write.","written"],["The report was ____ (finish) yesterday.","اكتب صيغة الماضي من finish.","finished"],["He has ____ (try) to call you twice.","حوّل y إلى i ثم أضف ed.","tried"],["The thief was ____ (stop) at the gate.","ضاعف الحرف الأخير قبل ed.","stopped"],["We have ____ (choose) a new captain.","اكتب التصريف الثالث من choose.","chosen"],["The keys have been ____ (lose) again.","اكتب التصريف الثالث من lose.","lost"],["She has ____ (study) law for two years.","حوّل y إلى i ثم أضف ed.","studied"],["The letter was ____ (send) on Monday.","اكتب التصريف الثالث من send.","sent"],["They have ____ (plan) the trip carefully.","ضاعف الحرف الأخير قبل ed.","planned"]]},"3":{"box":["career","salary","ambition","experience","qualify","opportunity","surgeon","architect","journalist","pilot"],"drops":[["Teaching is a rewarding ____ for people who love children.","التدريس ____ مجزية لمن يحبون الأطفال.","career"],["The job offers a good monthly ____.","تقدم الوظيفة ____ شهرياً جيداً.","salary"],["Her ____ is to open her own clinic one day.","____ها أن تفتح عيادتها الخاصة يوماً ما.","ambition"],["You need two years of ____ for this post.","تحتاج إلى سنتين من ____ لهذه الوظيفة.","experience"],["He studied hard to ____ as a doctor.","درس بجد لكي ____ طبيباً.","qualify"],["This course is a great ____ to learn new skills.","هذه الدورة ____ رائعة لتعلم مهارات جديدة.","opportunity"],["The ____ operated on the patient for three hours.","أجرى ____ عملية للمريض لمدة ثلاث ساعات.","surgeon"],["An ____ designed our new school building.","صمم ____ مبنى مدرستنا الجديد.","architect"],["The ____ wrote a report about the festival.","كتب ____ تقريراً عن المهرجان.","journalist"],["The ____ landed the plane safely in strong wind.","هبط ____ بالطائرة بأمان في رياح قوية.","pilot"]],"spell_title":"لواحق أسماء المهن","spell_en":"Job noun suffixes: -er / -or / -ist / -ian","rule":["كثير من أسماء المهن تنتهي بـ ‎-er‎: teach → teacher، drive → driver، sing → singer.","بعضها ينتهي بـ ‎-or‎: act → actor، invent → inventor.","مهن واختصاصات كثيرة تنتهي بـ ‎-ist‎: piano → pianist، science → scientist، art → artist.","بعض الأسماء تنتهي بـ ‎-ian‎: library → librarian. انتبه لتغيّر نهاية الكلمة الأصلية عند إضافة اللاحقة."],"spell":[["A person who teaches is a ____ (teach).","أضف لاحقة المهنة المناسبة إلى teach.","teacher"],["A person who acts in films is an ____ (act).","مهنة تنتهي بـ or.","actor"],["A person who plays the piano is a ____ (piano).","مهنة تنتهي بـ ist.","pianist"],["A person who writes novels is a ____ (novel).","مهنة تنتهي بـ ist.","novelist"],["A person who drives a bus is a bus ____ (drive).","أضف er إلى drive مع حذف e.","driver"],["A person who studies science is a ____ (science).","حوّل science إلى اسم مهنة بـ ist.","scientist"],["A person who works in a library is a ____ (library).","مهنة تنتهي بـ ian.","librarian"],["A person who paints pictures is an ____ (art).","مهنة تنتهي بـ ist.","artist"],["A person who sings is a ____ (sing).","أضف er إلى sing.","singer"],["A person who invents machines is an ____ (invent).","مهنة تنتهي بـ or.","inventor"]]},"4":{"box":["design","customer","profit","competition","advertise","hire","branch","income","invest","expand"],"drops":[["They asked a studio to ____ a new logo.","طلبوا من استوديو أن ____ شعاراً جديداً.","design"],["A happy ____ often returns to the same shop.","الـ____ السعيد يعود غالباً إلى المتجر نفسه.","customer"],["The company made a small ____ in its first year.","حققت الشركة ____ صغيراً في سنتها الأولى.","profit"],["There is strong ____ between the two phone shops.","توجد ____ قوية بين متجري الهواتف.","competition"],["We ____ our products on social media.","نحن ____ عن منتجاتنا في وسائل التواصل.","advertise"],["They plan to ____ two more workers.","يخططون لـ____ عاملين إضافيين.","hire"],["Our bank has a new ____ near the market.","لمصرفنا ____ جديد قرب السوق.","branch"],["His monthly ____ is enough for rent and food.","____ه الشهري يكفي للإيجار والطعام.","income"],["She decided to ____ her savings in a small business.","قررت أن ____ مدخراتها في عمل صغير.","invest"],["The shop will ____ into the empty building next door.","سيقوم المتجر بـ____ إلى المبنى الفارغ المجاور.","expand"]],"spell_title":"إضافة ‎-ing‎ إلى الأفعال","spell_en":"Adding -ing to verbs","rule":["القاعدة العامة: نضيف ‎-ing‎ مباشرة: cry → crying، وتبقى y كما هي.","إذا انتهى الفعل بـ e صامتة نحذفها: make → making، dance → dancing.","إذا انتهى بساكن واحد قبله علة واحدة نضاعف الساكن: run → running، swim → swimming، sit → sitting.","إذا انتهى بـ ie تتحول إلى y: lie → lying، die → dying."],"spell":[["She is ____ (make) a poster now.","احذف e ثم أضف ing.","making"],["They are ____ (run) to catch the bus.","ضاعف الحرف الأخير قبل ing.","running"],["He is ____ (lie) on the sofa.","حوّل ie إلى y ثم أضف ing.","lying"],["We are ____ (swim) in the pool.","ضاعف الحرف الأخير قبل ing.","swimming"],["I am ____ (write) an email to my friend.","احذف e ثم أضف ing.","writing"],["The baby is ____ (cry) because she is hungry.","أضف ing وتبقى y كما هي.","crying"],["The plant is ____ (die) without water.","حوّل ie إلى y ثم أضف ing.","dying"],["She is ____ (plan) a surprise party.","ضاعف الحرف الأخير قبل ing.","planning"],["They are ____ (dance) at the wedding.","احذف e ثم أضف ing.","dancing"],["He is ____ (sit) near the window.","ضاعف الحرف الأخير قبل ing.","sitting"]]},"5":{"box":["sightseeing","reservation","destination","atmosphere","excursion","ruins","travel agency","package deal","sea front","packed lunch"],"drops":[["We spent the morning ____ in the old city.","قضينا الصباح في ____ في المدينة القديمة.","sightseeing"],["I made a hotel ____ for two nights.","قمت بـ____ فندقي لليلتين.","reservation"],["Petra was our final ____ on the trip.","كانت البتراء ____نا الأخيرة في الرحلة.","destination"],["The café has a friendly ____.","للمقهى ____ ودودة.","atmosphere"],["Tomorrow's ____ will take us to the waterfalls.","ستأخذنا ____ الغد إلى الشلالات.","excursion"],["Visitors walked among the ancient ____.","تجول الزوار بين ____ القديمة.","ruins"],["A ____ arranged our flights and hotel.","رتّبت ____ رحلاتنا والفندق.","travel agency"],["We bought a ____ that included the flight and meals.","اشترينا ____ شملت الطيران والوجبات.","package deal"],["Their hotel room looked over the ____.","كانت غرفة فندقهم تطل على ____.","sea front","seafront"],["Take a ____ because there is no café on the mountain.","خذ ____ لأنه لا يوجد مقهى على الجبل.","packed lunch"]],"spell_title":"إضافة ‎-ed‎ في الماضي البسيط","spell_en":"Past simple -ed spelling","rule":["القاعدة العامة: نضيف ‎-ed‎: visit → visited، walk → walked، land → landed.","إذا انتهى الفعل بساكن + y تتحول y إلى i: carry → carried، try → tried.","إذا انتهى بساكن واحد قبله علة واحدة نضاعف الساكن: stop → stopped، plan → planned.","في الإنجليزية البريطانية يُضاعف l في travel → travelled، وتُقبل traveled أيضاً."],"spell":[["We ____ (visit) the museum last Friday.","أضف ed إلى visit.","visited"],["She ____ (carry) her bag up the stairs.","حوّل y إلى i ثم أضف ed.","carried"],["They ____ (stop) at a small village for tea.","ضاعف الحرف الأخير قبل ed.","stopped"],["He ____ (try) the local food and liked it.","حوّل y إلى i ثم أضف ed.","tried"],["The plane ____ (land) safely at midnight.","أضف ed إلى land.","landed"],["I ____ (plan) the journey with my sister.","ضاعف الحرف الأخير قبل ed.","planned"],["We ____ (walk) along the river in the evening.","أضف ed إلى walk.","walked"],["She ____ (cry) with happiness when she saw her family.","حوّل y إلى i ثم أضف ed.","cried"],["The guide ____ (show) us the old castle.","أضف ed إلى show.","showed"],["They ____ (travel) by train across the country.","ضاعف l في الصيغة البريطانية.","travelled","traveled"]]},"6":{"box":["loan","account","currency","interest","withdraw","deposit","balance","instalment","insurance","investment"],"drops":[["He took a ____ to buy a small house.","أخذ ____ لشراء بيت صغير.","loan"],["I opened a savings ____ at the bank.","فتحت ____ توفير في المصرف.","account"],["The dinar is the ____ of Iraq.","الدينار هو ____ العراق.","currency"],["The bank pays ____ on savings.","يدفع المصرف ____ على المدخرات.","interest"],["You can ____ cash from this machine.","يمكنك ____ النقود من هذه الآلة.","withdraw"],["Please ____ the money before Friday.","يرجى ____ المال قبل يوم الجمعة.","deposit"],["Check your ____ before you spend more.","تحقق من ____ك قبل أن تنفق أكثر.","balance"],["We pay one ____ every month for the car.","ندفع ____ واحداً كل شهر مقابل السيارة.","instalment","installment"],["Car ____ protects you after an accident.","____ السيارة يحميك بعد الحادث.","insurance"],["Buying shares can be a risky ____.","شراء الأسهم قد يكون ____ محفوفاً بالمخاطر.","investment"]],"spell_title":"تحويل الأفعال إلى أسماء باللواحق","spell_en":"Noun suffixes: -ment / -tion / -ance","rule":["لاحقة ‎-ment‎ تصنع اسماً من الفعل: invest → investment، pay → payment، agree → agreement.","لاحقة ‎-tion‎ شائعة مع أفعال كثيرة: inform → information، apply → application (تتغير y إلى i).","لاحقة ‎-ance‎ في كلمات مثل insure → insurance، assist → assistance.","انتبه: savings تعني المدخرات وتُكتب دائماً بصيغة الجمع في هذا المعنى."],"spell":[["Making an ____ (invest) needs careful research.","حوّل invest إلى اسم بـ ment.","investment"],["The bank gave us ____ (inform) about the new account.","حوّل inform إلى اسم بـ tion.","information"],["He bought ____ (insure) for his shop.","حوّل insure إلى اسم بـ ance.","insurance"],["The ____ (pay) is due at the end of the month.","حوّل pay إلى اسم بـ ment.","payment"],["We reached an ____ (agree) with the seller.","حوّل agree إلى اسم بـ ment.","agreement"],["She keeps her ____ (save) in the bank.","اسم يعني المدخرات ويُكتب بصيغة الجمع.","savings"],["The ____ (develop) of the town created new jobs.","حوّل develop إلى اسم بـ ment.","development"],["Please sign the ____ (apply) form.","حوّل apply إلى اسم، وغيّر y إلى i.","application"],["His ____ (assist) helped us finish early.","حوّل assist إلى اسم بـ ance.","assistance"],["The ____ (manage) of money is an important skill.","حوّل manage إلى اسم بـ ment.","management"]]},"7":{"box":["scholarship","lecture","assignment","certificate","fluent","enrol","admission","attendance","qualifications","improve"],"drops":[["She won a ____ to study abroad.","فازت بـ____ للدراسة في الخارج.","scholarship"],["The professor gave a ____ about climate change.","ألقى الأستاذ ____ عن تغير المناخ.","lecture"],["Finish the ____ before Thursday.","أنهِ ____ قبل يوم الخميس.","assignment"],["He received a ____ after the course.","حصل على ____ بعد الدورة.","certificate"],["She is ____ in English and Arabic.","هي ____ في الإنجليزية والعربية.","fluent"],["You must ____ before the course begins.","يجب أن ____ قبل أن تبدأ الدورة.","enrol","enroll"],["____ to the university depends on your grades.","يعتمد ____ في الجامعة على درجاتك.","admission"],["Regular ____ helps students learn faster.","____ المنتظم يساعد الطلاب على التعلم بسرعة.","attendance"],["The job needs good ____ and experience.","تحتاج الوظيفة إلى ____ جيدة وخبرة.","qualifications"],["Reading every day will ____ your vocabulary.","القراءة كل يوم ستقوم بـ____ مفرداتك.","improve"]],"spell_title":"اشتقاق الأسماء من الأفعال","spell_en":"Verb → noun word formation","rule":["لواحق ‎-tion / -sion‎: educate → education، graduate → graduation، decide → decision، prepare → preparation.","لاحقة ‎-ment‎: improve → improvement، achieve → achievement، develop → development.","كلمات خاصة يجب حفظها: succeed → success، apply → application.","عند إضافة ‎-tion‎ إلى فعل ينتهي بـ e نحذف e غالباً: educate → education."],"spell":[["____ (educate) opens doors to better jobs.","حوّل educate إلى اسم.","education"],["We celebrated her ____ (graduate) last week.","حوّل graduate إلى اسم.","graduation"],["He made a quick ____ (decide) about the course.","حوّل decide إلى اسم ينتهي بـ sion.","decision"],["Daily practice leads to ____ (improve).","حوّل improve إلى اسم بـ ment.","improvement"],["The school gave an award for ____ (achieve).","حوّل achieve إلى اسم بـ ment.","achievement"],["Thank you for the ____ (inform).","حوّل inform إلى اسم بـ tion.","information"],["____ (prepare) is the key to exam success.","حوّل prepare إلى اسم.","preparation"],["Hard work brought him ____ (succeed).","اسم خاص من succeed يجب حفظه.","success"],["The ____ (develop) of reading skills takes time.","حوّل develop إلى اسم بـ ment.","development"],["She sent her ____ (apply) to three universities.","حوّل apply إلى اسم وغيّر y إلى i.","application"]]},"8":{"box":["renewable","pollution","solar","recycle","conserve","deforestation","global warming","turbine","fossil fuels","resource"],"drops":[["Wind is a ____ source of energy.","الرياح مصدر ____ للطاقة.","renewable"],["Smoke from factories causes air ____.","دخان المصانع يسبب ____ الهواء.","pollution"],["____ panels turn sunlight into electricity.","الألواح ____ تحوّل ضوء الشمس إلى كهرباء.","solar"],["We ____ paper, glass and plastic at school.","نحن ____ الورق والزجاج والبلاستيك في المدرسة.","recycle"],["Turn off lights to ____ energy.","أطفئ الأنوار لكي ____ الطاقة.","conserve"],["____ destroys homes of many animals.","____ يدمر مواطن حيوانات كثيرة.","deforestation"],["Greenhouse gases increase ____.","الغازات الدفيئة تزيد ____.","global warming"],["Each ____ can produce electricity from wind.","كل ____ يمكنها إنتاج الكهرباء من الرياح.","turbine"],["Coal and oil are ____.","الفحم والنفط من ____.","fossil fuels"],["Water is a precious natural ____.","الماء ____ طبيعي ثمين.","resource"]],"spell_title":"الصفات المنتهية بـ ‎-able / -ible‎","spell_en":"Adjectives ending in -able / -ible","rule":["معظم الأفعال تأخذ ‎-able‎: renew → renewable، prevent → preventable، understand → understandable.","إذا انتهى الفعل بـ e نحذفها غالباً قبل ‎-able‎: recycle → recyclable، reuse → reusable، use → usable.","بعض الكلمات تأخذ ‎-ible‎ وتُحفظ كما هي: see → visible، access → accessible.","انتبه لتغيّر النهاية: rely → reliable، avail → available."],"spell":[["This bottle is ____ (recycle).","احذف e ثم أضف able.","recyclable"],["Solar energy is ____ (renew).","أضف able إلى renew.","renewable"],["The stars were clearly ____ (see) that night.","صفة تنتهي بـ ible من see.","visible"],["This material is ____ (reuse) again and again.","احذف e ثم أضف able.","reusable"],["The road was ____ (access) after the snow melted.","صفة تنتهي بـ ible من access.","accessible"],["His explanation was simple and ____ (understand).","أضف able إلى understand.","understandable"],["Engineers say the bridge is ____ (rely).","غيّر نهاية rely ثم أضف able.","reliable"],["Clean water should be ____ (avail) to everyone.","غيّر نهاية avail ثم أضف able.","available"],["The old machine is no longer ____ (use).","احذف e ثم أضف able.","usable","useable"],["Such pollution is ____ (prevent) with better laws.","أضف able إلى prevent.","preventable"]]}};
+function q3Key(u,kind){return 'q3-'+u+'-'+kind;}
+function q3ItemHtml(u,kind,it,ii){
+  var parts=String(it[0]).split('____');
+  var h='<div class="q3-item"><div class="q3-q" dir="ltr"><span class="q3-num">'+(ii+1)+'</span>';
+  h+=esc(parts[0])+'<input class="q3-in" dir="ltr" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="إجابة السؤال '+(ii+1)+'" data-q3-u="'+u+'" data-q3-kind="'+kind+'" data-q3-ii="'+ii+'">'+esc(parts[1]||'');
+  h+='</div><div class="q3-hint">'+esc(it[1])+'</div></div>';
+  return h;
+}
+function q3SectionHtml(u,kind){
+  var d=E2027_Q3[u];if(!d)return'';
+  var isDrops=(kind==='a');
+  var done=false;try{done=doneSet.has(q3Key(u,kind));}catch(e){}
+  var h='<section class="q3-sec" id="q3-'+u+'-'+kind+'">';
+  h+='<div class="q3-head"><span class="q3-badge">'+(isDrops?'Q3/A':'Q3/C')+'</span><b>'+(isDrops?'🎯 الإسقاطات':'✍️ الإملاء')+'</b>'
+    +'<span class="q3-en" dir="ltr">'+esc(isDrops?'Drops — complete with words from the box':d.spell_en)+'</span>'
+    +(done?'<span class="q3-done">✓ منجز</span>':'')+'</div>';
+  if(isDrops){
+    h+='<p class="q3-note">تدريب أصلي بنمط السؤال الوزاري: أكمل كل جملة بكلمة واحدة من الصندوق، واكتب إجابتك في الفراغ. اضغط أي كلمة في الصندوق لملء الفراغ المحدد.</p>';
+    h+='<div class="q3-box" dir="ltr" aria-label="صندوق الكلمات">'+d.box.map(function(w){
+      return '<button type="button" class="q3-chip" data-q3-chip="'+esc(w)+'" onclick="q3Pick(this,'+u+')">'+esc(w)+'</button>';
+    }).join('')+'</div>';
+    h+=d.drops.map(function(it,ii){return q3ItemHtml(u,kind,it,ii);}).join('');
+  }else{
+    h+='<p class="q3-note">تدريب أصلي بنمط السؤال الوزاري: اقرأ القاعدة ثم اكتب الصورة الصحيحة للكلمة بين القوسين في الفراغ.</p>';
+    h+='<div class="q3-rule"><b>'+esc(d.spell_title)+':</b><ul>'+d.rule.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul></div>';
+    h+=d.spell.map(function(it,ii){return q3ItemHtml(u,kind,it,ii);}).join('');
+  }
+  h+='<div class="q3-actions"><button type="button" class="q3-btn" onclick="q3Check(this,'+u+',\''+kind+'\')">صحّح إجابتي</button><span class="q3-score" role="status"></span></div>';
+  h+='</section>';
+  return h;
+}
+function q3Html(u){
+  var n=(u&&typeof u==='object')?u.n:u;
+  if(!E2027_Q3[n])return'';
+  return '<div class="q3-wrap">'+q3SectionHtml(n,'a')+q3SectionHtml(n,'c')+'</div>';
+}
+function q3Pick(btn,u){
+  var sec=document.getElementById('q3-'+u+'-a');if(!sec||!btn)return;
+  var word=btn.getAttribute('data-q3-chip');
+  var inputs=[].slice.call(sec.querySelectorAll('.q3-in'));
+  var target=inputs.filter(function(i){return document.activeElement===i;})[0]
+    ||inputs.filter(function(i){return !i.value.trim();})[0]||inputs[0];
+  if(target){target.value=word;target.focus();}
+  q3SyncChips(u);
+}
+function q3SyncChips(u){
+  var sec=document.getElementById('q3-'+u+'-a');if(!sec)return;
+  var used={};
+  sec.querySelectorAll('.q3-in').forEach(function(i){
+    var v=(typeof tpNorm==='function')?tpNorm(i.value):i.value.trim().toLowerCase();
+    if(v)used[v]=1;
+  });
+  sec.querySelectorAll('.q3-chip').forEach(function(c){
+    var v=(typeof tpNorm==='function')?tpNorm(c.getAttribute('data-q3-chip')):c.getAttribute('data-q3-chip').toLowerCase();
+    c.classList.toggle('used',!!used[v]);
+  });
+}
+function q3Check(btn,u,kind){
+  var d=E2027_Q3[u];if(!d)return;
+  var sec=document.getElementById('q3-'+u+'-'+kind);if(!sec)return;
+  var items=(kind==='a')?d.drops:d.spell;
+  var norm=(typeof tpNorm==='function')?tpNorm:function(v){return String(v||'').toLowerCase().trim();};
+  var right=0;
+  items.forEach(function(it,ii){
+    var inp=sec.querySelector('.q3-in[data-q3-ii="'+ii+'"]');if(!inp)return;
+    var acc=[it[2]].concat(it.slice(3)).map(norm);
+    var ok=acc.indexOf(norm(inp.value))>=0;
+    inp.classList.remove('tp-ok','tp-bad');inp.classList.add(ok?'tp-ok':'tp-bad');
+    var nx=inp.nextElementSibling;
+    if(nx&&nx.classList&&nx.classList.contains('q3-ans'))nx.remove();
+    if(ok){right++;}
+    else{
+      var sp=document.createElement('span');sp.className='q3-ans';sp.textContent='الصحيح: '+it[2];
+      inp.insertAdjacentElement('afterend',sp);
+      try{recordMistake({q:it[0],correct:it[2],wrong:inp.value,src:'Unit '+u+' · '+(kind==='a'?'Q3/A إسقاطات':'Q3/C إملاء')});}catch(e){}
+    }
+  });
+  var total=items.length,key=q3Key(u,kind),wasDone=false;
+  try{wasDone=doneSet.has(key);}catch(e){}
+  try{
+    if(right===total){
+      doneSet.add(key);saveDoneSet();refreshProgressUI();
+      if(!wasDone&&window.addXP)window.addXP(5);
+    }else{doneSet.delete(key);saveDoneSet();refreshProgressUI();}
+  }catch(e){}
+  var sc=sec.querySelector('.q3-score');
+  if(sc){
+    sc.innerHTML=(right===total)
+      ?'<span style="color:#1e7a46">✅ أحسنت! '+right+' / '+total+'</span>'
+      :'النتيجة: '+right+' / '+total+' — صحّح ما لونه بالأحمر وحاول مرة أخرى.';
+  }
+  if(kind==='a')q3SyncChips(u);
+}
+document.addEventListener('input',function(e){
+  var t=e.target;
+  if(t&&t.classList&&t.classList.contains('q3-in')&&t.getAttribute('data-q3-kind')==='a'){
+    q3SyncChips(+t.getAttribute('data-q3-u'));
+  }
+});
 </script>
